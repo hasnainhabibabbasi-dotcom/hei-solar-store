@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In / Create Account | HEI - Horizone Engineering Innovation</title>
+  <link rel="icon" type="image/png" href="assets/hei-logo.png" />
+
+  <!-- =======================================================================
+       INTERNAL CSS (Responsive Customer & Admin Sign In / Registration Page)
+       ======================================================================= -->
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background-color: #f6f8fb;
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: clip;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; }
+
+    .navbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 24px;
+    }
+    .nav-inner { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand img { height: 50px; width: auto; display: block; }
+    .nav-toggle { display: none; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 7px; padding: 8px 12px; font-size: 20px; cursor: pointer; }
+    .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; font-size: 15px; font-weight: 600; }
+    .nav-links a { color: #334155; padding: 6px 4px; }
+    .nav-links a:hover { color: #0095da; }
+
+    .auth-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 34px 16px;
+    }
+    .auth-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 450px;
+      padding: 30px 28px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+    .auth-logo { text-align: center; margin-bottom: 18px; }
+    .auth-logo img { height: 76px; width: auto; margin-bottom: 8px; }
+    .auth-logo p { font-size: 13.5px; color: #64748b; }
+
+    .tabs { display: flex; border-bottom: 2px solid #e2e8f0; margin-bottom: 20px; }
+    .tab-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      padding: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #64748b;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+    }
+    .tab-btn.active { color: #0095da; border-bottom-color: #0095da; }
+
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #334155; }
+    .form-group input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; }
+    .btn-primary {
+      width: 100%;
+      background: #0077b3;
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+      min-height: 46px;
+    }
+    .btn-primary:hover { background: #006194; }
+
+    .error-msg {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .info-box {
+      margin-top: 18px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12.5px;
+      color: #0c4a6e;
+    }
+    .footer { background: #141923; color: #94a3b8; text-align: center; padding: 16px; font-size: 13px; }
+
+    @media (max-width: 768px) {
+      .navbar { padding: 10px 16px; }
+      .brand img { height: 46px; }
+      .nav-toggle { display: inline-block; }
+      .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-top: 12px; border-top: 1px solid #e2e8f0; gap: 10px; }
+      .nav-links.open { display: flex; }
+      .auth-card { padding: 24px 18px; }
+    }
+    @media (min-width: 1800px) {
+      .nav-inner { max-width: 1520px; }
+      .auth-card { max-width: 500px; }
+      body { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="HEI - Horizone Engineering Innovation">
+        <img src="assets/hei-logo.png" alt="HEI - Horizone Engineering Innovation Logo" />
+      </a>
+      <button type="button" class="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle Menu">&#9776;</button>
+      <nav class="nav-links" id="main-nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="services.html">Services &amp; Chat</a>
+        <a href="support.html">Customer Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <img src="assets/hei-logo.png" alt="HEI - Horizone Engineering Innovation Logo" />
+        <p>Customer &amp; Admin Account Portal</p>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tab-login" onclick="switchTab('login')">Sign In</button>
+        <button type="button" class="tab-btn" id="tab-signup" onclick="switchTab('signup')">Create Account</button>
+      </div>
+
+      <div class="error-msg" id="auth-error"></div>
+
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input type="email" id="login-email" required placeholder="Enter your email" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" required placeholder="Enter your password" />
+        </div>
+        <button type="submit" class="btn-primary">Sign In</button>
+      </form>
+
+      <form id="signup-form" style="display: none;" onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label for="reg-name">Full Name *</label>
+          <input type="text" id="reg-name" required placeholder="e.g., Ahmed Khan" />
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email Address *</label>
+          <input type="email" id="reg-email" required placeholder="e.g., ahmed@gmail.com" />
+        </div>
+        <div class="form-group">
+          <label for="reg-phone">Phone Number</label>
+          <input type="text" id="reg-phone" placeholder="e.g., 0300-1234567" />
+        </div>
+        <div class="form-group">
+          <label for="reg-address">Address</label>
+          <input type="text" id="reg-address" placeholder="Rawalpindi / Islamabad" />
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password * (Min 6 chars with letters &amp; numbers)</label>
+          <input type="password" id="reg-password" required minlength="6" placeholder="e.g., User2026" />
+        </div>
+        <button type="submit" class="btn-primary">Create Customer Account</button>
+      </form>
+
+      <div class="info-box">
+        Sign in to track your orders and chat directly with HEI support engineers. Staff admin accounts automatically open the Admin Panel.
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    &copy; 2026 HEI - HORIZONE ENGINEERING INNOVATION
+  </footer>
+
+  <script src="config.js"></script>
+  <script>
+    function showError(msg) {
+      const box = document.getElementById("auth-error");
+      box.textContent = msg;
+      box.style.display = "block";
+    }
+
+    function clearError() {
+      document.getElementById("auth-error").style.display = "none";
+    }
+
+    function switchTab(mode) {
+      clearError();
+      const isLogin = mode === "login";
+      document.getElementById("tab-login").classList.toggle("active", isLogin);
+      document.getElementById("tab-signup").classList.toggle("active", !isLogin);
+      document.getElementById("login-form").style.display = isLogin ? "block" : "none";
+      document.getElementById("signup-form").style.display = isLogin ? "none" : "block";
+    }
+
+    function redirectAfterAuth(user) {
+      if (user.role === "admin") {
+        window.location.href = "admin.html";
+        return;
+      }
+      const next = new URLSearchParams(window.location.search).get("next");
+      window.location.href = next || "index.html";
+    }
+
+    async function handleLogin(event) {
+      event.preventDefault();
+      clearError();
+      const body = {
+        email: document.getElementById("login-email").value.trim(),
+        password: document.getElementById("login-password").value,
+      };
+      try {
+        const res = await fetch(API_BASE_URL + "/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showError(data.detail || "Login failed.");
+          return;
+        }
+        saveAuthSession(data.token, data.user);
+        redirectAfterAuth(data.user);
+      } catch {
+        showError("Could not connect to HEI backend server.");
+      }
+    }
+
+    async function handleSignup(event) {
+      event.preventDefault();
+      clearError();
+      const body = {
+        full_name: document.getElementById("reg-name").value.trim(),
+        email: document.getElementById("reg-email").value.trim(),
+        phone: document.getElementById("reg-phone").value.trim(),
+        address: document.getElementById("reg-address").value.trim(),
+        password: document.getElementById("reg-password").value,
+      };
+      try {
+        const res = await fetch(API_BASE_URL + "/api/auth/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showError(data.detail || "Could not create account.");
+          return;
+        }
+        saveAuthSession(data.token, data.user);
+        redirectAfterAuth(data.user);
+      } catch {
+        showError("Could not connect to HEI backend server.");
+      }
+    }
+  </script>
+</body>
+</html>

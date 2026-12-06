@@ -1,0 +1,17 @@
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Secret environment files & local test database
+backend/.env
+.env
+backend/hei_local.db
+
+# Raw WhatsApp reference zip/folder (keep repo clean)
+WhatsApp Unknown*
+
+# OS junk files
+.DS_Store
+Thumbs.db

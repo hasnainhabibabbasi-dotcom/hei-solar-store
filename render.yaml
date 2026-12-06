@@ -1,0 +1,21 @@
+# Render.com Free Tier Blueprint for HEI FastAPI Backend
+services:
+  - type: web
+    name: hei-solar-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@hei.pk
+      - key: ADMIN_PASSWORD
+        value: Admin@123

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products &amp; Categories | HEI - Horizone Engineering Innovation</title>
+  <link rel="icon" type="image/png" href="assets/hei-logo.png" />
+
+  <!-- =======================================================================
+       INTERNAL CSS (Products Catalog with Mobile-Only Filter Hamburger Drawer)
+       - Desktop/Tablet (> 768px): Categories & filters visible inline
+       - Mobile (<= 768px): Clean hamburger button opens/closes category menu
+       ======================================================================= -->
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background-color: #f6f8fb;
+      color: #1e293b;
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; }
+
+    /* Responsive Navbar (Calm Executive Style) */
+    .navbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand img { height: 50px; width: auto; display: block; }
+    .nav-toggle { display: none; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px 12px; font-size: 19px; cursor: pointer; color: #1e293b; }
+    .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; font-size: 14.5px; font-weight: 600; }
+    .nav-links a { color: #475569; padding: 5px 2px; }
+    .nav-links a:hover, .nav-links a.active { color: #0077b3; }
+    .cart-link { background: #f1f5f9; color: #1e293b !important; padding: 7px 12px !important; border-radius: 6px; border: 1px solid #e2e8f0; }
+    .nav-pill { background: #0077b3; color: #fff !important; padding: 8px 15px !important; border-radius: 6px; font-size: 14px; }
+    .nav-admin-pill { background: #141923; }
+    .nav-profile-link { color: #0077b3 !important; background: #eef6fb; padding: 7px 12px !important; border-radius: 6px; font-size: 13.5px; }
+    .nav-logout-btn { background: #ffffff; color: #475569; border: 1px solid #cbd5e1; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13.5px; }
+    .nav-logout-btn:hover { background: #f1f5f9; color: #0f172a; }
+
+    /* Page Header */
+    .page-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 26px 20px;
+    }
+    .page-header-inner { max-width: 1320px; margin: 0 auto; }
+    .page-header h1 { font-size: clamp(22px, 2.5vw, 28px); color: #0f172a; margin-bottom: 4px; }
+    .page-header p { color: #64748b; font-size: 14.5px; }
+
+    /* Main Container */
+    .container { max-width: 1320px; margin: 0 auto; padding: 24px 20px 48px; }
+
+    /* Filter Bar + Mobile-Only Hamburger Drawer */
+    .filter-bar {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+    .search-top-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .search-top-row input {
+      flex: 1 1 240px;
+      padding: 10px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 14px;
+      min-height: 42px;
+    }
+
+    /* Hidden on desktop/laptop — visible ONLY on small screens (<= 768px) */
+    .mobile-filter-toggle {
+      display: none;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      background: #141923;
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mobile-filter-toggle span.left-part { display: inline-flex; align-items: center; gap: 9px; }
+
+    .filter-drawer {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .category-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill-btn {
+      background: #f1f5f9;
+      border: 1px solid #d1d5db;
+      color: #334155;
+      padding: 8px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      text-align: left;
+    }
+    .pill-btn:hover { border-color: #0095da; color: #0077b3; }
+    .pill-btn.active { background: #0095da; color: #ffffff; border-color: #0095da; }
+
+    .type-filter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .type-filter-wrap label { font-size: 13px; font-weight: 600; color: #475569; }
+    .type-filter-wrap select {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13.5px;
+      background: #ffffff;
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 20px;
+    }
+    .product-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.16s, box-shadow 0.16s;
+    }
+    .product-card:hover { border-color: #0095da; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06); }
+    .thumb-link {
+      position: relative;
+      display: block;
+      border-radius: 7px;
+      overflow: hidden;
+      background: #f8fafc;
+      aspect-ratio: 4 / 3;
+      margin-bottom: 12px;
+      border: 1px solid #f1f5f9;
+    }
+    .thumb-link img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .product-placeholder {
+      width: 100%;
+      height: 100%;
+      background: #f1f5f9;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 13px;
+      text-align: center;
+      padding: 12px;
+    }
+    .photo-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .badge-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+    .tag { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 4px; background: #eef6fb; color: #0077b3; }
+    .tag-type { background: #f1f5f9; color: #475569; text-transform: uppercase; }
+    .product-title-link { display: block; font-size: 16.5px; font-weight: 700; color: #0f172a; margin-bottom: 5px; }
+    .product-title-link:hover { color: #0095da; }
+    .product-desc { font-size: 13px; color: #64748b; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .price-tag { font-size: 19px; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+    .meta-row { display: flex; justify-content: space-between; font-size: 12.5px; color: #64748b; margin-bottom: 12px; }
+    .card-actions { display: flex; gap: 8px; }
+    .btn {
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13.5px;
+      text-align: center;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-primary { background: #0077b3; color: #ffffff; flex: 1; }
+    .btn-primary:hover { background: #006194; }
+    .btn-secondary { background: #f1f5f9; color: #1e293b; flex: 1; }
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    .empty-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      padding: 36px;
+      border-radius: 10px;
+      color: #475569;
+    }
+
+    /* Footer (No owner names, no phone numbers, no social links) */
+    .footer { background: #141923; color: #cbd5e1; padding: 36px 20px 18px; margin-top: 40px; }
+    .footer-grid { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; padding-bottom: 20px; border-bottom: 1px solid #2d3748; }
+    .footer h4 { color: #ffffff; margin-bottom: 10px; font-size: 15px; }
+    .footer p, .footer li { font-size: 13px; margin-bottom: 6px; list-style: none; }
+    .footer a:hover { color: #38bdf8; }
+    .footer-bottom { text-align: center; padding-top: 14px; font-size: 13px; color: #94a3b8; }
+
+    /* Small-Screen Responsive Rules (Hamburger Menu for Products Filters) */
+    @media (max-width: 768px) {
+      .navbar { padding: 10px 16px; }
+      .brand img { height: 44px; }
+      .nav-toggle { display: inline-block; }
+      .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-top: 12px; border-top: 1px solid #e2e8f0; gap: 10px; }
+      .nav-links.open { display: flex; }
+      .container { padding: 18px 14px 36px; }
+
+      /* Show mobile hamburger filter button & collapse category clutter by default */
+      .mobile-filter-toggle { display: flex; }
+      .filter-drawer {
+        display: none;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid #e2e8f0;
+      }
+      .filter-drawer.open { display: flex; }
+      .category-pills { flex-direction: column; gap: 6px; }
+      .pill-btn { width: 100%; padding: 10px 12px; }
+      .type-filter-wrap select { width: 100%; }
+    }
+    @media (min-width: 1800px) {
+      .nav-inner, .page-header-inner, .container, .footer-grid { max-width: 1520px; }
+      body { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== NAVIGATION BAR ===================== -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="HEI - Horizone Engineering Innovation">
+        <img src="assets/hei-logo.png" alt="HEI - Horizone Engineering Innovation Logo" />
+      </a>
+      <button type="button" class="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle Menu">&#9776;</button>
+      <nav class="nav-links" id="main-nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html" class="active">Products</a>
+        <a href="services.html">Services &amp; Chat</a>
+        <a href="support.html">Customer Support</a>
+        <a href="cart.html" class="cart-link">Cart (<span id="nav-cart-count">0</span>)</a>
+        <span id="nav-auth-slot"></span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== PAGE HEADER ===================== -->
+  <section class="page-header">
+    <div class="page-header-inner">
+      <h1>Store Catalog</h1>
+      <p>Home appliances, kitchen electronics, LED lighting, audio-video, accessories, batteries, inverters, and solar equipment.</p>
+    </div>
+  </section>
+
+  <!-- ===================== FILTER BAR & PRODUCTS GRID ===================== -->
+  <main class="container">
+    <div class="filter-bar">
+      <!-- Search input always stays accessible at top -->
+      <div class="search-top-row">
+        <input type="text" id="search-input" placeholder="Search products by name, brand, or category..." oninput="loadProducts()" />
+      </div>
+
+      <!-- Mobile-only Hamburger button so category choices don't clutter small screens -->
+      <button
+        type="button"
+        class="mobile-filter-toggle"
+        id="mobile-filter-toggle"
+        onclick="toggleFilterDrawer()"
+        aria-expanded="false"
+      >
+        <span class="left-part">
+          <span>&#9776;</span>
+          <span id="mobile-active-cat-label">Categories &amp; Filters: All</span>
+        </span>
+        <span id="mobile-filter-arrow">&#9662;</span>
+      </button>
+
+      <!-- Collapsible on mobile (<= 768px), always visible on larger screens -->
+      <div class="filter-drawer" id="filter-drawer">
+        <div class="category-pills" id="category-pills">
+          <button type="button" class="pill-btn active" onclick="selectCategory(null, 'All', this)">All Categories</button>
+        </div>
+
+        <div class="type-filter-wrap">
+          <label for="solar-type-filter">Product / System Type:</label>
+          <select id="solar-type-filter" onchange="loadProducts()">
+            <option value="all">All Types</option>
+            <option value="general">General Electronics &amp; Appliances</option>
+            <option value="ongrid">On-Grid Solar</option>
+            <option value="hybrid">Hybrid Solar</option>
+            <option value="offgrid">Off-Grid Solar</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="products-grid" id="products-grid">
+      <div class="empty-box">Loading products...</div>
+    </div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h4>HEI - HORIZONE ENGINEERING INNOVATION</h4>
+        <p>Head Office: Midway Centerum, 1st Floor, Office M-20, Murree Road, Rawalpindi</p>
+        <p>Site Office: Main Samli Dam Road, Bhara Kahu, Islamabad</p>
+      </div>
+      <div>
+        <h4>Customer Help</h4>
+        <p><a href="services.html">Live Chat with HEI Team</a></p>
+        <p><a href="support.html">Submit a Support Ticket</a></p>
+        <p>Email: <a href="mailto:horizonengineeringinovation@gmail.com">horizonengineeringinovation@gmail.com</a></p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="support.html#return-policy">Return &amp; Warranty Policy</a></li>
+          <li><a href="services.html">Services &amp; Assistant</a></li>
+          <li><a href="cart.html">Shopping Cart &amp; Checkout</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 HEI - HORIZONE ENGINEERING INNOVATION.</div>
+  </footer>
+
+  <!-- ===================== JAVASCRIPT LOGIC ===================== -->
+  <script src="config.js"></script>
+  <script>
+    let selectedCategoryId = null;
+    let selectedCategoryLabel = "All";
+    let allLoadedProducts = [];
+
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("category_id")) {
+      selectedCategoryId = Number(urlParams.get("category_id"));
+    }
+    if (urlParams.get("search")) {
+      document.getElementById("search-input").value = urlParams.get("search");
+    }
+
+    // Open or close the mobile category/filter menu
+    function toggleFilterDrawer(forceClose = false) {
+      const drawer = document.getElementById("filter-drawer");
+      const btn = document.getElementById("mobile-filter-toggle");
+      const arrow = document.getElementById("mobile-filter-arrow");
+      if (!drawer) return;
+
+      const willOpen = forceClose ? false : !drawer.classList.contains("open");
+      drawer.classList.toggle("open", willOpen);
+      if (btn) btn.setAttribute("aria-expanded", String(willOpen));
+      if (arrow) arrow.innerHTML = willOpen ? "&#9652;" : "&#9662;";
+    }
+
+    function updateMobileCategoryLabel(name) {
+      selectedCategoryLabel = name || "All";
+      const el = document.getElementById("mobile-active-cat-label");
+      if (el) el.textContent = "Categories & Filters: " + selectedCategoryLabel;
+    }
+
+    async function loadCategories() {
+      try {
+        const res = await fetch(API_BASE_URL + "/api/categories");
+        const categories = await res.json();
+        const container = document.getElementById("category-pills");
+
+        let html = `<button type="button" class="pill-btn ${selectedCategoryId === null ? "active" : ""}" onclick="selectCategory(null, 'All', this)">All Categories</button>`;
+        categories.forEach((cat) => {
+          const isActive = selectedCategoryId === cat.id ? "active" : "";
+          if (selectedCategoryId === cat.id) updateMobileCategoryLabel(cat.name);
+          html += `<button type="button" class="pill-btn ${isActive}" data-cat-id="${cat.id}" onclick="selectCategoryById(${cat.id}, this)">${escapeHTML(cat.name)}</button>`;
+        });
+        window._catalogCategories = categories;
+        container.innerHTML = html;
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function selectCategoryById(catId, btnEl) {
+      const found = (window._catalogCategories || []).find((c) => c.id === catId);
+      selectCategory(catId, found ? found.name : "Category", btnEl);
+    }
+
+    function selectCategory(catId, label, btnEl) {
+      selectedCategoryId = catId;
+      updateMobileCategoryLabel(label);
+      document.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      // Automatically close the drawer on mobile once a category is chosen
+      toggleFilterDrawer(true);
+      loadProducts();
+    }
+
+    async function loadProducts() {
+      const solarType = document.getElementById("solar-type-filter").value;
+      const search = document.getElementById("search-input").value.trim();
+
+      const params = new URLSearchParams();
+      if (selectedCategoryId !== null) params.set("category_id", selectedCategoryId);
+      if (solarType && solarType !== "all") params.set("solar_type", solarType);
+      if (search) params.set("search", search);
+
+      const grid = document.getElementById("products-grid");
+      try {
+        const res = await fetch(API_BASE_URL + "/api/products?" + params.toString());
+        allLoadedProducts = await res.json();
+
+        if (!allLoadedProducts.length) {
+          grid.innerHTML = `
+            <div class="empty-box">
+              <strong>No matching products found.</strong><br />
+              Try selecting another category or clearing your search box.
+            </div>`;
+          return;
+        }
+
+        grid.innerHTML = allLoadedProducts
+          .map((p) => {
+            const imgs = Array.isArray(p.images) && p.images.length ? p.images : p.image_url ? [p.image_url] : [];
+            return `
+              <div class="product-card">
+                <div>
+                  <a href="product.html?id=${p.id}" class="thumb-link">
+                    ${
+                      imgs.length
+                        ? `<img src="${escapeHTML(imgs[0])}" alt="${escapeHTML(p.name)}" />`
+                        : `<div class="product-placeholder">${escapeHTML(p.category_name)}</div>`
+                    }
+                    ${imgs.length > 1 ? `<span class="photo-badge">${imgs.length} Photos</span>` : ""}
+                  </a>
+                  <div class="badge-row">
+                    <span class="tag">${escapeHTML(p.category_name)}</span>
+                    ${p.solar_type && p.solar_type !== "general" ? `<span class="tag tag-type">${escapeHTML(p.solar_type)}</span>` : ""}
+                  </div>
+                  <a href="product.html?id=${p.id}" class="product-title-link">${escapeHTML(p.name)}</a>
+                  <p class="product-desc">${escapeHTML(p.description || "Available at Horizone Engineering Innovation.")}</p>
+                </div>
+                <div>
+                  <div class="price-tag">${formatPKR(p.price)}</div>
+                  <div class="meta-row">
+                    <span>Stock: <strong>${p.stock > 0 ? p.stock : "Out"}</strong></span>
+                    <span>★ ${p.avg_rating || "New"} (${p.review_count || 0})</span>
+                  </div>
+                  <div class="card-actions">
+                    <a href="product.html?id=${p.id}" class="btn btn-secondary">View Details</a>
+                    <button type="button" class="btn btn-primary" onclick="handleAddToCart(${p.id})" ${p.stock <= 0 ? "disabled" : ""}>
+                      ${p.stock > 0 ? "Add to Cart" : "Out of Stock"}
+                    </button>
+                  </div>
+                </div>
+              </div>`;
+          })
+          .join("");
+      } catch {
+        grid.innerHTML = `<div class="empty-box">Could not connect to HEI backend server.</div>`;
+      }
+    }
+
+    function handleAddToCart(productId) {
+      const prod = allLoadedProducts.find((p) => p.id === productId);
+      if (prod) addProductToCart(prod, 1);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadCategories();
+      loadProducts();
+    });
+  </script>
+</body>
+</html>

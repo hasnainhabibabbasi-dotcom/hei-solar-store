@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | HEI - Horizone Engineering Innovation</title>
+  <link rel="icon" type="image/png" href="assets/hei-logo.png" />
+
+  <!-- =======================================================================
+       INTERNAL CSS (Responsive 10-Module Admin Panel + Profit Analytics)
+       Features:
+       - Purchase Price & Selling Price fields + Live Unit Margin preview
+       - Multi-Image Gallery uploader & cover selector per product
+       - Prominent Revenue, Cost & Net Profit KPIs on Dashboard & Reports
+       - Responsive across Mobile, Tablet, Laptop, Desktop & Large TV screens
+       ======================================================================= -->
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      display: flex;
+      min-height: 100vh;
+      overflow-x: clip;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Left Sidebar */
+    .sidebar {
+      width: 256px;
+      background: #141923;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 14px;
+      flex-shrink: 0;
+    }
+    .sidebar-brand {
+      text-align: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #2d3748;
+      margin-bottom: 14px;
+    }
+    .sidebar-brand img { height: 68px; width: auto; max-width: 100%; margin-bottom: 8px; }
+    .sidebar-brand span { display: block; font-size: 11px; color: #38bdf8; letter-spacing: 0.6px; font-weight: 700; }
+
+    .menu-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      padding: 10px 12px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 4px;
+    }
+    .menu-btn:hover { background: #1f2937; color: #ffffff; }
+    .menu-btn.active { background: #0095da; color: #ffffff; }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid #2d3748;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .btn-link-home { text-align: center; background: #232b3b; color: #e2e8f0; padding: 9px; border-radius: 7px; font-size: 13px; font-weight: 600; }
+    .btn-logout { background: #dc2626; color: #ffffff; border: none; padding: 9px; border-radius: 7px; font-weight: 700; cursor: pointer; font-size: 13px; }
+
+    /* Main Content Area */
+    .main { flex: 1; padding: 24px 28px; min-width: 0; }
+    .topbar {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .sidebar-toggle {
+      display: none;
+      background: #141923;
+      color: #ffffff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .topbar h1 { font-size: 21px; color: #0f172a; }
+    .db-pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 14px; background: #e8f5fc; color: #0077b3; }
+
+    .admin-section { display: none; }
+    .admin-section.active { display: block; }
+
+    /* Stat Cards (with highlighted Net Profit card) */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 15px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid #0077b3;
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .stat-card.profit-highlight {
+      border-left-color: #141923;
+      background: #ffffff;
+    }
+    .stat-card.cost-card { border-left-color: #64748b; }
+    .stat-card span { font-size: 11.5px; color: #64748b; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
+    .stat-card strong { display: block; font-size: 22px; color: #0f172a; margin-top: 4px; }
+    .stat-card.profit-highlight strong { color: #0077b3; }
+
+    /* Cards & Forms */
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 22px; }
+    .card h2 { font-size: 17px; color: #0f172a; margin-bottom: 14px; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 4px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13.5px;
+    }
+    .profit-preview-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      padding: 9px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .profit-preview-box.negative { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+
+    /* Multi-Image Gallery Manager in Admin Form */
+    .gallery-upload-panel {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 9px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .url-add-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .url-add-row input { flex: 1 1 220px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; }
+    .gallery-preview-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .gallery-tile {
+      position: relative;
+      width: 104px;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 5px;
+      text-align: center;
+    }
+    .gallery-tile.is-cover { border-color: #0095da; }
+    .gallery-tile img { width: 100%; height: 68px; object-fit: cover; border-radius: 5px; display: block; margin-bottom: 4px; }
+    .cover-tag { font-size: 10px; font-weight: 700; color: #0077b3; }
+    .tile-remove {
+      position: absolute;
+      top: -7px;
+      right: -7px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: #dc2626;
+      color: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 22px;
+    }
+    .tile-cover-btn {
+      font-size: 10px;
+      border: none;
+      background: #e8f5fc;
+      color: #0077b3;
+      padding: 2px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .btn { padding: 9px 16px; border: none; border-radius: 6px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .btn-primary { background: #0077b3; color: #ffffff; }
+    .btn-primary:hover { background: #006194; }
+    .btn-dark { background: #141923; color: #ffffff; }
+    .btn-danger { background: #f8fafc; color: #991b1b; border: 1px solid #e2e8f0; padding: 5px 9px; font-size: 12px; }
+    .btn-edit { background: #eef6fb; color: #0077b3; padding: 5px 9px; font-size: 12px; }
+    .btn-green { background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; padding: 5px 9px; font-size: 12px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 620px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { background: #f8fafc; color: #475569; font-size: 11.5px; text-transform: uppercase; }
+    .thumb { width: 50px; height: 50px; object-fit: cover; border-radius: 6px; background: #e2e8f0; display: block; }
+    .profit-pos { color: #15803d; font-weight: 700; }
+    .profit-neg { color: #dc2626; font-weight: 700; }
+
+    /* Live Chat Split */
+    .chat-admin-grid { display: grid; grid-template-columns: 280px 1fr; gap: 16px; min-height: 440px; }
+    .chat-list { border: 1px solid #e2e8f0; border-radius: 8px; overflow-y: auto; max-height: 460px; }
+    .chat-user-row { padding: 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer; }
+    .chat-user-row:hover, .chat-user-row.active { background: #e8f5fc; }
+    .chat-pane { border: 1px solid #e2e8f0; border-radius: 8px; display: flex; flex-direction: column; overflow: hidden; }
+    .chat-thread { flex: 1; padding: 14px; background: #f8fafc; overflow-y: auto; max-height: 360px; display: flex; flex-direction: column; gap: 8px; }
+    .bubble { max-width: 80%; padding: 9px 12px; border-radius: 8px; font-size: 13px; }
+    .bubble-cust { background: #ffffff; border: 1px solid #cbd5e1; align-self: flex-start; }
+    .bubble-adm { background: #0095da; color: #ffffff; align-self: flex-end; }
+    .chat-reply-bar { display: flex; gap: 8px; padding: 10px; background: #ffffff; border-top: 1px solid #e2e8f0; }
+    .chat-reply-bar input { flex: 1; min-width: 0; padding: 9px; border: 1px solid #cbd5e1; border-radius: 6px; }
+
+    /* Multi-Device Breakpoints */
+    @media (max-width: 920px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; display: none; }
+      .sidebar.open { display: flex; }
+      .sidebar-toggle { display: inline-block; }
+      .main { padding: 16px; }
+      .chat-admin-grid { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 1800px) {
+      .main { padding: 28px 42px; }
+      body { font-size: 16px; }
+    }
+    @media print {
+      .sidebar, .topbar, .no-print { display: none !important; }
+      body { background: #ffffff; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== LEFT ADMIN SIDEBAR ===================== -->
+  <aside class="sidebar" id="admin-sidebar">
+    <div class="sidebar-brand">
+      <img src="assets/hei-logo-dark.png" alt="HEI - Horizone Engineering Innovation Logo" />
+      <span>ADMIN CONTROL PANEL</span>
+    </div>
+
+    <button class="menu-btn active" onclick="openSection('dashboard', 'Dashboard &amp; Profit Overview', this)">1. Dashboard</button>
+    <button class="menu-btn" onclick="openSection('users', 'Users Management', this)">2. Users</button>
+    <button class="menu-btn" onclick="openSection('products', 'Products &amp; Pricing', this)">3. Products</button>
+    <button class="menu-btn" onclick="openSection('categories', 'Product Categories', this)">4. Product Categories</button>
+    <button class="menu-btn" onclick="openSection('orders', 'Orders Management', this)">5. Orders</button>
+    <button class="menu-btn" onclick="openSection('payments', 'Payments (Card / COD)', this)">6. Payments (Card / COD)</button>
+    <button class="menu-btn" onclick="openSection('implementation', 'Implementations', this)">7. Implementation</button>
+    <button class="menu-btn" onclick="openSection('employees', 'Employees Directory', this)">8. Employees</button>
+    <button class="menu-btn" onclick="openSection('reviews', 'Customer Reviews', this)">9. Reviews</button>
+    <button class="menu-btn" onclick="openSection('reports', 'Revenue &amp; Profit Reports', this)">10. Reports</button>
+    <button class="menu-btn" onclick="openSection('livechat', 'Live Chat Inbox', this)">11. Live Chat Inbox</button>
+    <button class="menu-btn" onclick="openSection('support', 'Support Tickets', this)">12. Support Queries</button>
+
+    <div class="sidebar-footer">
+      <a href="index.html" class="btn-link-home">View Storefront &rarr;</a>
+      <button class="btn-logout" onclick="logoutUser()">Logout Admin</button>
+    </div>
+  </aside>
+
+  <!-- ===================== RIGHT MAIN CONTENT ===================== -->
+  <main class="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="sidebar-toggle" onclick="toggleAdminSidebar()">&#9776; Menu</button>
+        <h1 id="section-heading">Dashboard &amp; Profit Overview</h1>
+      </div>
+      <div>
+        <span class="db-pill" id="db-mode-badge">Database: checking...</span>
+        <span id="admin-welcome" style="margin-left:10px;font-size:13px;font-weight:600;"></span>
+      </div>
+    </div>
+
+    <!-- ==================== (i) DASHBOARD (PROMINENT REVENUE & NET PROFIT) ==================== -->
+    <section id="sec-dashboard" class="admin-section active">
+      <div class="stats-grid" id="dashboard-stats"></div>
+      <div class="card">
+        <h2>Recent Orders (Revenue &amp; Net Profit)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Order #</th><th>Customer</th><th>Phone</th><th>Payment</th><th>Revenue</th><th>Net Profit</th><th>Status</th></tr>
+            </thead>
+            <tbody id="dash-recent-orders"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== (ii) USERS ==================== -->
+    <section id="sec-users" class="admin-section">
+      <div class="card">
+        <h2>Registered Users (Customers &amp; Admins)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Full Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== (iii) PRODUCTS (PURCHASE/SELLING PRICE + MULTI-IMAGE GALLERY) ==================== -->
+    <section id="sec-products" class="admin-section">
+      <div class="card">
+        <h2 id="prod-form-title">Add New Product</h2>
+        <form id="product-form" onsubmit="saveProduct(event)">
+          <input type="hidden" id="prod-id" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Product Name *</label>
+              <input type="text" id="prod-name" required placeholder="e.g., Haier 1.5 Ton Inverter AC / Longi 585W Panel" />
+            </div>
+            <div class="form-group">
+              <label>Category *</label>
+              <select id="prod-category" required></select>
+            </div>
+            <div class="form-group">
+              <label>Product / System Type</label>
+              <select id="prod-solar-type">
+                <option value="general">General Electronics / Appliance</option>
+                <option value="ongrid">On-Grid Solar</option>
+                <option value="hybrid">Hybrid Solar</option>
+                <option value="offgrid">Off-Grid Solar</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Purchase Price / Cost (PKR) *</label>
+              <input type="number" id="prod-purchase-price" required min="0" step="1" placeholder="e.g., 20000" oninput="updateProfitPreview()" />
+            </div>
+            <div class="form-group">
+              <label>Selling Price (PKR) *</label>
+              <input type="number" id="prod-price" required min="0" step="1" placeholder="e.g., 24500" oninput="updateProfitPreview()" />
+            </div>
+            <div class="form-group">
+              <label>Stock Quantity *</label>
+              <input type="number" id="prod-stock" required min="0" value="10" />
+            </div>
+          </div>
+
+          <!-- Live Unit Profit Preview -->
+          <div class="profit-preview-box" id="profit-preview-box">
+            Estimated Unit Net Profit: PKR 0 (0% margin)
+          </div>
+
+          <!-- Multi-Image Gallery Uploader -->
+          <div class="gallery-upload-panel">
+            <label style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:6px;">
+              Product Image Gallery (Upload Multiple Photos or Add Image URLs)
+            </label>
+            <input type="file" id="prod-image-files" accept="image/*" multiple onchange="handleMultipleImages(event)" />
+            <div class="url-add-row">
+              <input type="text" id="prod-extra-url" placeholder="Or paste an image URL (https://...) and click Add URL" />
+              <button type="button" class="btn btn-dark" onclick="addImageUrlToGallery()">Add URL</button>
+            </div>
+            <div class="gallery-preview-grid" id="prod-gallery-preview"></div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Description</label>
+              <textarea id="prod-desc" rows="3" placeholder="Highlight key features, build quality, and ideal use..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Specifications (One per line, e.g., Brand: Dawlance)</label>
+              <textarea id="prod-specs" rows="3" placeholder="Brand: Haier&#10;Warranty: 2 Years Official&#10;Power Rating: 1500W"></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="prod-submit-btn">Save Product</button>
+          <button type="button" class="btn btn-dark" onclick="resetProductForm()" style="margin-left:8px;">Clear Form</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>All Products (Cost, Selling Price &amp; Margin)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Gallery</th><th>Product</th><th>Category</th><th>Purchase Cost</th><th>Selling Price</th><th>Unit Profit</th><th>Stock</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== (iv) PRODUCT CATEGORIES ==================== -->
+    <section id="sec-categories" class="admin-section">
+      <div class="card">
+        <h2 id="cat-form-title">Add / Edit Product Category</h2>
+        <form id="category-form" onsubmit="saveCategory(event)">
+          <input type="hidden" id="cat-id" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Category Name *</label>
+              <input type="text" id="cat-name" required placeholder="e.g., Home Appliances" />
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <input type="text" id="cat-desc" placeholder="Short description of this category" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Category</button>
+          <button type="button" class="btn btn-dark" onclick="resetCategoryForm()" style="margin-left:8px;">Clear</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>All Categories</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Category Name</th><th>Description</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="categories-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== (v) ORDERS ==================== -->
+    <section id="sec-orders" class="admin-section">
+      <div class="card">
+        <h2>Customer Orders</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Order #</th><th>Customer &amp; Address</th><th>Items</th><th>Revenue / Profit</th><th>Payment</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="orders-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== (vi) PAYMENTS (CARD ONLINE / COD ONLY) ==================== -->
+    <section id="sec-payments" class="admin-section">
+      <div class="card">
+        <h2>Payments Tracking (Debit/Credit Card &amp; Cash on Delivery)</h2>
+        <div style="margin-bottom: 14px; display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn btn-primary" onclick="filterPayments('ALL')">All Payments</button>
+          <button class="btn btn-dark" onclick="filterPayments('ONLINE')">Debit / Credit Card</button>
+          <button class="btn btn-dark" onclick="filterPayments('COD')">Cash on Delivery</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Pay ID</th><th>Order #</th><th>Customer</th><th>Method</th><th>Channel / Ref</th><th>Amount</th><th>Status</th></tr>
+            </thead>
+            <tbody id="payments-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== (vii) IMPLEMENTATION ==================== -->
+    <section id="sec-implementation" class="admin-section">
+      <div class="card">
+        <h2>Schedule / Update Installation Implementation</h2>
+        <form id="impl-form" onsubmit="saveImplementation(event)">
+          <input type="hidden" id="impl-id" />
+          <div class="form-grid">
+            <div class="form-group"><label>Order ID (Optional)</label><input type="number" id="impl-order-id" placeholder="e.g., 1" /></div>
+            <div class="form-group"><label>Customer Name *</label><input type="text" id="impl-customer" required placeholder="Customer name" /></div>
+            <div class="form-group"><label>Customer Phone *</label><input type="text" id="impl-phone" required placeholder="03xx-xxxxxxx" /></div>
+            <div class="form-group"><label>Site Address *</label><input type="text" id="impl-address" required placeholder="Installation site location" /></div>
+            <div class="form-group">
+              <label>System Type *</label>
+              <select id="impl-type">
+                <option value="On-Grid">On-Grid</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="Off-Grid">Off-Grid</option>
+                <option value="Custom">Custom / Appliance Install</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Capacity / Unit</label><input type="text" id="impl-capacity" placeholder="e.g., 5kW / 2x AC Units" /></div>
+            <div class="form-group"><label>Assign Employee / Technician</label><select id="impl-employee"></select></div>
+            <div class="form-group"><label>Scheduled Date</label><input type="date" id="impl-date" /></div>
+            <div class="form-group">
+              <label>Installation Status</label>
+              <select id="impl-status">
+                <option value="Scheduled">Scheduled</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+                <option value="On Hold">On Hold</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label>Site Notes</label>
+            <input type="text" id="impl-notes" placeholder="Site readiness, wiring notes, inspection remarks..." />
+          </div>
+          <button type="submit" class="btn btn-primary">Save Implementation</button>
+          <button type="button" class="btn btn-dark" onclick="resetImplForm()" style="margin-left:8px;">Clear</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>All Implementation Projects</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Order #</th><th>Customer &amp; Site</th><th>System</th><th>Assigned Employee</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="impl-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== (viii) EMPLOYEES ==================== -->
+    <section id="sec-employees" class="admin-section">
+      <div class="card">
+        <h2>Add / Edit Employee</h2>
+        <form id="employee-form" onsubmit="saveEmployee(event)">
+          <input type="hidden" id="emp-id" />
+          <div class="form-grid">
+            <div class="form-group"><label>Employee Name *</label><input type="text" id="emp-name" required placeholder="Full Name" /></div>
+            <div class="form-group"><label>CNIC *</label><input type="text" id="emp-cnic" required placeholder="e.g., 37405-1234567-1" /></div>
+            <div class="form-group"><label>Designation *</label><input type="text" id="emp-designation" required placeholder="e.g., Electrical Engineer" /></div>
+            <div class="form-group"><label>Phone No *</label><input type="text" id="emp-phone" required placeholder="e.g., 0300-1234567" /></div>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Employee</button>
+          <button type="button" class="btn btn-dark" onclick="resetEmpForm()" style="margin-left:8px;">Clear</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>HEI Staff Directory</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Name</th><th>CNIC</th><th>Designation</th><th>Phone No</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="employees-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== (ix) REVIEWS ==================== -->
+    <section id="sec-reviews" class="admin-section">
+      <div class="card">
+        <h2>Customer Product &amp; Service Reviews</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Product</th><th>Customer</th><th>Rating</th><th>Comment</th><th>Visible</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="reviews-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== (x) REPORTS (DETAILED PROFIT & REVENUE ANALYTICS) ==================== -->
+    <section id="sec-reports" class="admin-section">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <h2 style="border:none;margin:0;padding:0;">HEI Revenue, Cost &amp; Net Profit Report</h2>
+          <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="downloadOrdersCSV()">Download Profit CSV</button>
+            <button class="btn btn-dark" onclick="window.print()">Print Report</button>
+          </div>
+        </div>
+        <div class="stats-grid" id="report-financials"></div>
+      </div>
+
+      <div class="card">
+        <h2>Category-Wise Revenue &amp; Net Profit Breakdown</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Category</th><th>Units Sold</th><th>Revenue</th><th>Purchase Cost</th><th>Net Profit</th></tr>
+            </thead>
+            <tbody id="report-category-breakdown"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Product-Wise Revenue &amp; Profit Performance</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Product</th><th>Units Sold</th><th>Revenue</th><th>Purchase Cost</th><th>Net Profit</th></tr>
+            </thead>
+            <tbody id="report-product-breakdown"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Order-Level Revenue &amp; Profit Ledger</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Order #</th><th>Customer</th><th>Payment</th><th>Revenue</th><th>Cost</th><th>Net Profit</th><th>Status</th></tr>
+            </thead>
+            <tbody id="report-orders-ledger"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Low Stock Alert (5 or Fewer Units Left)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Product</th><th>Selling Price</th><th>Remaining Stock</th></tr>
+            </thead>
+            <tbody id="report-low-stock"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== (xi) LIVE CHAT INBOX ==================== -->
+    <section id="sec-livechat" class="admin-section">
+      <div class="card">
+        <h2>Customer Live Chat Inbox</h2>
+        <div class="chat-admin-grid">
+          <div class="chat-list" id="admin-chat-users">
+            <p style="padding:14px;color:#64748b;font-size:13px;">Loading conversations...</p>
+          </div>
+          <div class="chat-pane">
+            <div style="padding:10px 14px;background:#141923;color:#fff;font-size:14px;font-weight:700;" id="active-chat-header">
+              Select a customer conversation on the left
+            </div>
+            <div class="chat-thread" id="admin-chat-thread"></div>
+            <form class="chat-reply-bar" onsubmit="sendAdminChatReply(event)">
+              <input type="text" id="admin-chat-input" placeholder="Type reply to customer..." disabled required />
+              <button type="submit" class="btn btn-primary" id="admin-chat-send" disabled>Send Reply</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== (xii) SUPPORT QUERIES ==================== -->
+    <section id="sec-support" class="admin-section">
+      <div class="card">
+        <h2>Customer Support Tickets</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Customer</th><th>Phone / Email</th><th>Subject</th><th>Message</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="support-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== JAVASCRIPT ADMIN LOGIC ===================== -->
+  <script src="config.js"></script>
+  <script>
+    const adminUser = getCurrentUser();
+    if (!adminUser || !getAuthToken() || adminUser.role !== "admin") {
+      alert("Admin login required!");
+      window.location.href = "login.html";
+    } else {
+      document.getElementById("admin-welcome").textContent = "Logged in as: " + adminUser.full_name;
+    }
+
+    let cachedCategories = [];
+    let cachedProducts = [];
+    let cachedOrders = [];
+    let cachedPayments = [];
+    let cachedEmployees = [];
+    let cachedImpls = [];
+    let cachedThreads = [];
+    let cachedReportData = null;
+    let activeChatUserId = null;
+
+    // Array holding all images currently attached in the Add/Edit Product form
+    let productGalleryImages = [];
+
+    function toggleAdminSidebar() {
+      document.getElementById("admin-sidebar").classList.toggle("open");
+    }
+
+    async function apiRequest(path, options = {}) {
+      const res = await fetch(API_BASE_URL + path, {
+        ...options,
+        headers: authHeaders(options.headers || {}),
+      });
+      if (res.status === 401 || res.status === 403) {
+        alert("Session expired. Please login as Admin again.");
+        logoutUser();
+        throw new Error("Unauthorized");
+      }
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.detail || "Action failed.");
+        throw new Error(data.detail || "Error");
+      }
+      return data;
+    }
+
+    function openSection(sectionKey, headingText, btnEl) {
+      document.querySelectorAll(".admin-section").forEach((s) => s.classList.remove("active"));
+      document.querySelectorAll(".menu-btn").forEach((b) => b.classList.remove("active"));
+      document.getElementById("sec-" + sectionKey).classList.add("active");
+      document.getElementById("section-heading").innerHTML = headingText;
+      if (btnEl) btnEl.classList.add("active");
+      document.getElementById("admin-sidebar").classList.remove("open");
+
+      const loaders = {
+        dashboard: loadDashboard,
+        users: loadUsers,
+        products: loadProductsAdmin,
+        categories: loadCategoriesAdmin,
+        orders: loadOrdersAdmin,
+        payments: loadPaymentsAdmin,
+        implementation: loadImplementationsAdmin,
+        employees: loadEmployeesAdmin,
+        reviews: loadReviewsAdmin,
+        reports: loadReportsAdmin,
+        livechat: loadChatInbox,
+        support: loadSupportAdmin,
+      };
+      if (loaders[sectionKey]) loaders[sectionKey]();
+    }
+
+    /* ---------------- 1. DASHBOARD (REVENUE + NET PROFIT) ---------------- */
+    async function loadDashboard() {
+      const data = await apiRequest("/api/admin/dashboard");
+      document.getElementById("db-mode-badge").textContent =
+        "Database: " + (data.database_mode === "supabase" ? "Supabase Cloud" : "Local SQLite");
+
+      const s = data.stats;
+      document.getElementById("dashboard-stats").innerHTML = `
+        <div class="stat-card"><span>Total Revenue</span><strong>${formatPKR(s.total_revenue)}</strong></div>
+        <div class="stat-card profit-highlight"><span>Net Profit (${s.profit_margin_pct}% Margin)</span><strong>${formatPKR(s.net_profit)}</strong></div>
+        <div class="stat-card cost-card"><span>Total Purchase Cost</span><strong>${formatPKR(s.total_cost)}</strong></div>
+        <div class="stat-card"><span>Paid Revenue</span><strong>${formatPKR(s.paid_revenue)}</strong></div>
+        <div class="stat-card"><span>Total Orders</span><strong>${s.total_orders} (${s.pending_orders} Pending)</strong></div>
+        <div class="stat-card"><span>Products / Categories</span><strong>${s.total_products} / ${s.total_categories}</strong></div>
+        <div class="stat-card"><span>Registered Users</span><strong>${s.total_users}</strong></div>
+        <div class="stat-card"><span>Active Installs / Support</span><strong>${s.active_implementations} / ${s.open_tickets}</strong></div>
+      `;
+
+      const tbody = document.getElementById("dash-recent-orders");
+      tbody.innerHTML = data.recent_orders.length
+        ? data.recent_orders
+            .map(
+              (o) => `
+              <tr>
+                <td><strong>#${o.id}</strong></td>
+                <td>${escapeHTML(o.customer_name)}</td>
+                <td>${escapeHTML(o.customer_phone)}</td>
+                <td>${o.payment_method === "ONLINE" ? "Card Online" : "COD"}</td>
+                <td><strong>${formatPKR(o.total_amount)}</strong></td>
+                <td class="${o.net_profit >= 0 ? "profit-pos" : "profit-neg"}">${formatPKR(o.net_profit)}</td>
+                <td>${escapeHTML(o.order_status)}</td>
+              </tr>`
+            )
+            .join("")
+        : `<tr><td colspan="7" style="text-align:center;color:#64748b;">No orders placed yet.</td></tr>`;
+    }
+
+    /* ---------------- 2. USERS (Role + Block / Unblock Security Control) ---------------- */
+    async function loadUsers() {
+      const users = await apiRequest("/api/admin/users");
+      document.getElementById("users-tbody").innerHTML = users
+        .map((u) => {
+          const active = u.is_active !== false;
+          return `
+          <tr>
+            <td>${u.id}</td>
+            <td><strong>${escapeHTML(u.full_name)}</strong></td>
+            <td>${escapeHTML(u.email)}</td>
+            <td>${escapeHTML(u.phone || "-")}</td>
+            <td>
+              <select onchange="changeUserRole(${u.id}, this.value)">
+                <option value="customer" ${u.role === "customer" ? "selected" : ""}>customer</option>
+                <option value="admin" ${u.role === "admin" ? "selected" : ""}>admin</option>
+              </select>
+            </td>
+            <td><strong>${active ? "Active" : "Blocked"}</strong></td>
+            <td>
+              <button class="btn btn-edit" onclick="toggleUserBlock(${u.id}, ${!active})">${active ? "Block" : "Unblock"}</button>
+              <button class="btn btn-danger" onclick="deleteUser(${u.id})">Delete</button>
+            </td>
+          </tr>`;
+        })
+        .join("");
+    }
+
+    async function changeUserRole(id, role) {
+      await apiRequest(`/api/admin/users/${id}`, { method: "PUT", body: JSON.stringify({ role }) });
+      loadUsers();
+    }
+
+    async function toggleUserBlock(id, nextActive) {
+      if (!confirm(nextActive ? "Unblock this user account?" : "Block this user account?")) return;
+      await apiRequest(`/api/admin/users/${id}`, { method: "PUT", body: JSON.stringify({ is_active: nextActive }) });
+      loadUsers();
+    }
+
+    async function deleteUser(id) {
+      if (!confirm("Delete this user account?")) return;
+      await apiRequest(`/api/admin/users/${id}`, { method: "DELETE" });
+      loadUsers();
+    }
+
+    /* ---------------- 3. PRODUCTS (PURCHASE/SELLING PRICE + MULTI-IMAGE GALLERY) ---------------- */
+    function updateProfitPreview() {
+      const cost = Number(document.getElementById("prod-purchase-price").value) || 0;
+      const sell = Number(document.getElementById("prod-price").value) || 0;
+      const profit = sell - cost;
+      const margin = sell > 0 ? ((profit / sell) * 100).toFixed(1) : "0.0";
+      const box = document.getElementById("profit-preview-box");
+      box.classList.toggle("negative", profit < 0);
+      box.textContent = `Estimated Unit Net Profit: ${formatPKR(profit)} (${margin}% margin)`;
+    }
+
+    function renderGalleryPreview() {
+      const grid = document.getElementById("prod-gallery-preview");
+      if (!productGalleryImages.length) {
+        grid.innerHTML = `<span style="font-size:12px;color:#64748b;">No images attached yet. Select one or multiple photos above.</span>`;
+        return;
+      }
+      grid.innerHTML = productGalleryImages
+        .map(
+          (img, idx) => `
+          <div class="gallery-tile ${idx === 0 ? "is-cover" : ""}">
+            <button type="button" class="tile-remove" onclick="removeGalleryImage(${idx})" title="Remove image">&times;</button>
+            <img src="${escapeHTML(img)}" alt="Product photo ${idx + 1}" />
+            ${
+              idx === 0
+                ? `<span class="cover-tag">Cover Photo</span>`
+                : `<button type="button" class="tile-cover-btn" onclick="setCoverImage(${idx})">Set Cover</button>`
+            }
+          </div>`
+        )
+        .join("");
+    }
+
+    function removeGalleryImage(idx) {
+      productGalleryImages.splice(idx, 1);
+      renderGalleryPreview();
+    }
+
+    function setCoverImage(idx) {
+      const [chosen] = productGalleryImages.splice(idx, 1);
+      productGalleryImages.unshift(chosen);
+      renderGalleryPreview();
+    }
+
+    function addImageUrlToGallery() {
+      const input = document.getElementById("prod-extra-url");
+      const url = input.value.trim();
+      if (!url) return;
+      productGalleryImages.push(url);
+      input.value = "";
+      renderGalleryPreview();
+    }
+
+    // Compress and attach multiple uploaded images cleanly
+    function handleMultipleImages(event) {
+      const files = Array.from(event.target.files || []);
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 760;
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            productGalleryImages.push(canvas.toDataURL("image/jpeg", 0.78));
+            renderGalleryPreview();
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      event.target.value = "";
+    }
+
+    async function loadProductsAdmin() {
+      cachedCategories = await fetch(API_BASE_URL + "/api/categories").then((r) => r.json());
+      document.getElementById("prod-category").innerHTML = cachedCategories
+        .map((c) => `<option value="${c.id}">${escapeHTML(c.name)}</option>`)
+        .join("");
+
+      cachedProducts = await apiRequest("/api/admin/products");
+      renderGalleryPreview();
+
+      const tbody = document.getElementById("products-tbody");
+      tbody.innerHTML = cachedProducts.length
+        ? cachedProducts
+            .map((p) => {
+              const imgs = Array.isArray(p.images) && p.images.length ? p.images : p.image_url ? [p.image_url] : [];
+              return `
+                <tr>
+                  <td>
+                    ${imgs.length ? `<img src="${escapeHTML(imgs[0])}" class="thumb" />` : "-"}
+                    <span style="font-size:11px;color:#64748b;">${imgs.length} photo${imgs.length === 1 ? "" : "s"}</span>
+                  </td>
+                  <td>
+                    <strong>${escapeHTML(p.name)}</strong><br />
+                    <a href="product.html?id=${p.id}" target="_blank" style="font-size:11px;color:#0095da;">Open Product Page &rarr;</a>
+                  </td>
+                  <td>${escapeHTML(p.category_name)}</td>
+                  <td>${formatPKR(p.purchase_price)}</td>
+                  <td><strong>${formatPKR(p.price)}</strong></td>
+                  <td class="${p.unit_profit >= 0 ? "profit-pos" : "profit-neg"}">
+                    ${formatPKR(p.unit_profit)}<br />
+                    <span style="font-size:11px;font-weight:500;">(${p.margin_pct}%)</span>
+                  </td>
+                  <td>${p.stock}</td>
+                  <td>
+                    <button class="btn btn-edit" onclick="editProduct(${p.id})">Edit</button>
+                    <button class="btn btn-danger" onclick="deleteProduct(${p.id})">Delete</button>
+                  </td>
+                </tr>`;
+            })
+            .join("")
+        : `<tr><td colspan="8" style="text-align:center;color:#64748b;">No products added yet. Use the form above to add products!</td></tr>`;
+    }
+
+    async function saveProduct(event) {
+      event.preventDefault();
+      const id = document.getElementById("prod-id").value;
+      const body = {
+        name: document.getElementById("prod-name").value.trim(),
+        category_id: Number(document.getElementById("prod-category").value) || null,
+        solar_type: document.getElementById("prod-solar-type").value,
+        purchase_price: Number(document.getElementById("prod-purchase-price").value) || 0,
+        price: Number(document.getElementById("prod-price").value) || 0,
+        stock: Number(document.getElementById("prod-stock").value) || 0,
+        image_url: productGalleryImages[0] || "",
+        images: productGalleryImages,
+        description: document.getElementById("prod-desc").value.trim(),
+        specifications: document.getElementById("prod-specs").value.trim(),
+      };
+      if (id) {
+        await apiRequest(`/api/admin/products/${id}`, { method: "PUT", body: JSON.stringify(body) });
+      } else {
+        await apiRequest("/api/admin/products", { method: "POST", body: JSON.stringify(body) });
+      }
+      resetProductForm();
+      loadProductsAdmin();
+    }
+
+    function editProduct(id) {
+      const p = cachedProducts.find((x) => x.id === id);
+      if (!p) return;
+      document.getElementById("prod-form-title").textContent = "Edit Product #" + p.id;
+      document.getElementById("prod-id").value = p.id;
+      document.getElementById("prod-name").value = p.name;
+      document.getElementById("prod-category").value = p.category_id || "";
+      document.getElementById("prod-solar-type").value = p.solar_type || "general";
+      document.getElementById("prod-purchase-price").value = p.purchase_price || 0;
+      document.getElementById("prod-price").value = p.price || 0;
+      document.getElementById("prod-stock").value = p.stock || 0;
+      document.getElementById("prod-desc").value = p.description || "";
+      document.getElementById("prod-specs").value = p.specifications || "";
+      productGalleryImages = Array.isArray(p.images) && p.images.length ? [...p.images] : p.image_url ? [p.image_url] : [];
+      updateProfitPreview();
+      renderGalleryPreview();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetProductForm() {
+      document.getElementById("prod-form-title").textContent = "Add New Product";
+      document.getElementById("prod-id").value = "";
+      document.getElementById("product-form").reset();
+      productGalleryImages = [];
+      updateProfitPreview();
+      renderGalleryPreview();
+    }
+
+    async function deleteProduct(id) {
+      if (!confirm("Delete this product?")) return;
+      await apiRequest(`/api/admin/products/${id}`, { method: "DELETE" });
+      loadProductsAdmin();
+    }
+
+    /* ---------------- 4. PRODUCT CATEGORIES ---------------- */
+    async function loadCategoriesAdmin() {
+      cachedCategories = await fetch(API_BASE_URL + "/api/categories").then((r) => r.json());
+      document.getElementById("categories-tbody").innerHTML = cachedCategories
+        .map(
+          (c) => `
+          <tr>
+            <td>${c.id}</td>
+            <td><strong>${escapeHTML(c.name)}</strong></td>
+            <td>${escapeHTML(c.description || "")}</td>
+            <td>
+              <button class="btn btn-edit" onclick="editCategory(${c.id})">Edit</button>
+              <button class="btn btn-danger" onclick="deleteCategory(${c.id})">Delete</button>
+            </td>
+          </tr>`
+        )
+        .join("");
+    }
+
+    async function saveCategory(event) {
+      event.preventDefault();
+      const id = document.getElementById("cat-id").value;
+      const body = {
+        name: document.getElementById("cat-name").value.trim(),
+        description: document.getElementById("cat-desc").value.trim(),
+      };
+      if (id) await apiRequest(`/api/admin/categories/${id}`, { method: "PUT", body: JSON.stringify(body) });
+      else await apiRequest("/api/admin/categories", { method: "POST", body: JSON.stringify(body) });
+      resetCategoryForm();
+      loadCategoriesAdmin();
+    }
+
+    function editCategory(id) {
+      const c = cachedCategories.find((x) => x.id === id);
+      if (!c) return;
+      document.getElementById("cat-id").value = c.id;
+      document.getElementById("cat-name").value = c.name;
+      document.getElementById("cat-desc").value = c.description || "";
+    }
+
+    function resetCategoryForm() {
+      document.getElementById("cat-id").value = "";
+      document.getElementById("category-form").reset();
+    }
+
+    async function deleteCategory(id) {
+      if (!confirm("Delete this category?")) return;
+      await apiRequest(`/api/admin/categories/${id}`, { method: "DELETE" });
+      loadCategoriesAdmin();
+    }
+
+    /* ---------------- 5. ORDERS ---------------- */
+    async function loadOrdersAdmin() {
+      cachedOrders = await apiRequest("/api/admin/orders");
+      const tbody = document.getElementById("orders-tbody");
+      tbody.innerHTML = cachedOrders.length
+        ? cachedOrders
+            .map((o) => {
+              const items = (o.items || []).map((i) => `${escapeHTML(i.product_name)} x${i.quantity}`).join("<br/>");
+              const payBadge = o.payment ? `${o.payment.provider} (${o.payment.payment_status})` : o.payment_method;
+              return `
+                <tr>
+                  <td><strong>#${o.id}</strong></td>
+                  <td>
+                    <strong>${escapeHTML(o.customer_name)}</strong> (${escapeHTML(o.customer_phone)})<br/>
+                    <span style="font-size:12px;color:#64748b;">${escapeHTML(o.shipping_address)}</span>
+                  </td>
+                  <td>${items}</td>
+                  <td>
+                    <strong>${formatPKR(o.total_amount)}</strong><br />
+                    <span class="${o.net_profit >= 0 ? "profit-pos" : "profit-neg"}" style="font-size:12px;">Profit: ${formatPKR(o.net_profit)}</span>
+                  </td>
+                  <td>${escapeHTML(payBadge)}</td>
+                  <td>
+                    <select onchange="updateOrderStatus(${o.id}, this.value)">
+                      ${["Pending", "Confirmed", "Shipped", "Delivered", "Cancelled"]
+                        .map((st) => `<option value="${st}" ${o.order_status === st ? "selected" : ""}>${st}</option>`)
+                        .join("")}
+                    </select>
+                  </td>
+                  <td><button class="btn btn-green" onclick="sendOrderToImplementation(${o.id})">Schedule Install</button></td>
+                </tr>`;
+            })
+            .join("")
+        : `<tr><td colspan="7" style="text-align:center;color:#64748b;">No orders yet.</td></tr>`;
+    }
+
+    async function updateOrderStatus(orderId, status) {
+      await apiRequest(`/api/admin/orders/${orderId}`, { method: "PUT", body: JSON.stringify({ order_status: status }) });
+    }
+
+    function sendOrderToImplementation(orderId) {
+      const order = cachedOrders.find((o) => o.id === orderId);
+      if (!order) return;
+      const btn = document.querySelectorAll(".menu-btn")[6];
+      openSection("implementation", "Implementations", btn);
+      setTimeout(() => {
+        document.getElementById("impl-order-id").value = order.id;
+        document.getElementById("impl-customer").value = order.customer_name || "";
+        document.getElementById("impl-phone").value = order.customer_phone || "";
+        document.getElementById("impl-address").value = order.shipping_address || "";
+      }, 200);
+    }
+
+    /* ---------------- 6. PAYMENTS (CARD ONLINE / COD) ---------------- */
+    async function loadPaymentsAdmin() {
+      cachedPayments = await apiRequest("/api/admin/payments");
+      renderPaymentsTable(cachedPayments);
+    }
+
+    function filterPayments(method) {
+      if (method === "ALL") renderPaymentsTable(cachedPayments);
+      else renderPaymentsTable(cachedPayments.filter((p) => p.payment_method === method));
+    }
+
+    function renderPaymentsTable(list) {
+      const tbody = document.getElementById("payments-tbody");
+      tbody.innerHTML = list.length
+        ? list
+            .map(
+              (p) => `
+              <tr>
+                <td>#${p.id}</td>
+                <td><strong>Order #${p.order_id}</strong></td>
+                <td>${escapeHTML(p.customer_name)}<br /><span style="font-size:11px;color:#64748b;">${escapeHTML(p.customer_phone)}</span></td>
+                <td><strong>${p.payment_method === "ONLINE" ? "Card Online" : "COD"}</strong></td>
+                <td>${escapeHTML(p.provider || "-")}<br /><span style="font-size:11px;color:#64748b;">Ref: ${escapeHTML(p.transaction_ref || "-")}</span></td>
+                <td><strong>${formatPKR(p.amount)}</strong></td>
+                <td>
+                  <select onchange="updatePaymentStatus(${p.id}, this.value)">
+                    ${["Pending", "Paid", "Failed", "Refunded"]
+                      .map((st) => `<option value="${st}" ${p.payment_status === st ? "selected" : ""}>${st}</option>`)
+                      .join("")}
+                  </select>
+                </td>
+              </tr>`
+            )
+            .join("")
+        : `<tr><td colspan="7" style="text-align:center;color:#64748b;">No payment records found.</td></tr>`;
+    }
+
+    async function updatePaymentStatus(paymentId, status) {
+      await apiRequest(`/api/admin/payments/${paymentId}`, { method: "PUT", body: JSON.stringify({ payment_status: status }) });
+    }
+
+    /* ---------------- 7. IMPLEMENTATION ---------------- */
+    async function loadImplementationsAdmin() {
+      cachedEmployees = await apiRequest("/api/admin/employees");
+      document.getElementById("impl-employee").innerHTML =
+        `<option value="">-- Unassigned --</option>` +
+        cachedEmployees.map((e) => `<option value="${e.id}">${escapeHTML(e.name)} (${escapeHTML(e.designation)})</option>`).join("");
+
+      cachedImpls = await apiRequest("/api/admin/implementations");
+      const tbody = document.getElementById("impl-tbody");
+      tbody.innerHTML = cachedImpls.length
+        ? cachedImpls
+            .map(
+              (im) => `
+              <tr>
+                <td>#${im.id}</td>
+                <td>${im.order_id ? "#" + im.order_id : "-"}</td>
+                <td><strong>${escapeHTML(im.customer_name)}</strong> (${escapeHTML(im.customer_phone)})<br /><span style="font-size:12px;color:#64748b;">${escapeHTML(im.site_address)}</span></td>
+                <td>${escapeHTML(im.system_type)} ${im.system_capacity ? "(" + escapeHTML(im.system_capacity) + ")" : ""}</td>
+                <td>${escapeHTML(im.employee_name)}</td>
+                <td>${escapeHTML(im.scheduled_date || "-")}</td>
+                <td><strong>${escapeHTML(im.status)}</strong></td>
+                <td>
+                  <button class="btn btn-edit" onclick="editImpl(${im.id})">Edit</button>
+                  <button class="btn btn-danger" onclick="deleteImpl(${im.id})">Delete</button>
+                </td>
+              </tr>`
+            )
+            .join("")
+        : `<tr><td colspan="8" style="text-align:center;color:#64748b;">No implementation records yet.</td></tr>`;
+    }
+
+    async function saveImplementation(event) {
+      event.preventDefault();
+      const id = document.getElementById("impl-id").value;
+      const body = {
+        order_id: Number(document.getElementById("impl-order-id").value) || null,
+        customer_name: document.getElementById("impl-customer").value.trim(),
+        customer_phone: document.getElementById("impl-phone").value.trim(),
+        site_address: document.getElementById("impl-address").value.trim(),
+        system_type: document.getElementById("impl-type").value,
+        system_capacity: document.getElementById("impl-capacity").value.trim(),
+        assigned_employee_id: Number(document.getElementById("impl-employee").value) || null,
+        scheduled_date: document.getElementById("impl-date").value || null,
+        status: document.getElementById("impl-status").value,
+        notes: document.getElementById("impl-notes").value.trim(),
+      };
+      if (id) await apiRequest(`/api/admin/implementations/${id}`, { method: "PUT", body: JSON.stringify(body) });
+      else await apiRequest("/api/admin/implementations", { method: "POST", body: JSON.stringify(body) });
+      resetImplForm();
+      loadImplementationsAdmin();
+    }
+
+    function editImpl(id) {
+      const im = cachedImpls.find((x) => x.id === id);
+      if (!im) return;
+      document.getElementById("impl-id").value = im.id;
+      document.getElementById("impl-order-id").value = im.order_id || "";
+      document.getElementById("impl-customer").value = im.customer_name;
+      document.getElementById("impl-phone").value = im.customer_phone;
+      document.getElementById("impl-address").value = im.site_address;
+      document.getElementById("impl-type").value = im.system_type;
+      document.getElementById("impl-capacity").value = im.system_capacity || "";
+      document.getElementById("impl-employee").value = im.assigned_employee_id || "";
+      document.getElementById("impl-date").value = im.scheduled_date || "";
+      document.getElementById("impl-status").value = im.status;
+      document.getElementById("impl-notes").value = im.notes || "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetImplForm() {
+      document.getElementById("impl-id").value = "";
+      document.getElementById("impl-form").reset();
+    }
+
+    async function deleteImpl(id) {
+      if (!confirm("Delete this implementation record?")) return;
+      await apiRequest(`/api/admin/implementations/${id}`, { method: "DELETE" });
+      loadImplementationsAdmin();
+    }
+
+    /* ---------------- 8. EMPLOYEES ---------------- */
+    async function loadEmployeesAdmin() {
+      cachedEmployees = await apiRequest("/api/admin/employees");
+      const tbody = document.getElementById("employees-tbody");
+      tbody.innerHTML = cachedEmployees.length
+        ? cachedEmployees
+            .map(
+              (e) => `
+              <tr>
+                <td>#${e.id}</td>
+                <td><strong>${escapeHTML(e.name)}</strong></td>
+                <td>${escapeHTML(e.cnic)}</td>
+                <td>${escapeHTML(e.designation)}</td>
+                <td>${escapeHTML(e.phone_no)}</td>
+                <td>
+                  <button class="btn btn-edit" onclick="editEmp(${e.id})">Edit</button>
+                  <button class="btn btn-danger" onclick="deleteEmp(${e.id})">Delete</button>
+                </td>
+              </tr>`
+            )
+            .join("")
+        : `<tr><td colspan="6" style="text-align:center;color:#64748b;">No employees added yet.</td></tr>`;
+    }
+
+    async function saveEmployee(event) {
+      event.preventDefault();
+      const id = document.getElementById("emp-id").value;
+      const body = {
+        name: document.getElementById("emp-name").value.trim(),
+        cnic: document.getElementById("emp-cnic").value.trim(),
+        designation: document.getElementById("emp-designation").value.trim(),
+        phone_no: document.getElementById("emp-phone").value.trim(),
+      };
+      if (id) await apiRequest(`/api/admin/employees/${id}`, { method: "PUT", body: JSON.stringify(body) });
+      else await apiRequest("/api/admin/employees", { method: "POST", body: JSON.stringify(body) });
+      resetEmpForm();
+      loadEmployeesAdmin();
+    }
+
+    function editEmp(id) {
+      const e = cachedEmployees.find((x) => x.id === id);
+      if (!e) return;
+      document.getElementById("emp-id").value = e.id;
+      document.getElementById("emp-name").value = e.name;
+      document.getElementById("emp-cnic").value = e.cnic;
+      document.getElementById("emp-designation").value = e.designation;
+      document.getElementById("emp-phone").value = e.phone_no;
+    }
+
+    function resetEmpForm() {
+      document.getElementById("emp-id").value = "";
+      document.getElementById("employee-form").reset();
+    }
+
+    async function deleteEmp(id) {
+      if (!confirm("Delete this employee?")) return;
+      await apiRequest(`/api/admin/employees/${id}`, { method: "DELETE" });
+      loadEmployeesAdmin();
+    }
+
+    /* ---------------- 9. REVIEWS ---------------- */
+    async function loadReviewsAdmin() {
+      const reviews = await apiRequest("/api/admin/reviews");
+      const tbody = document.getElementById("reviews-tbody");
+      tbody.innerHTML = reviews.length
+        ? reviews
+            .map(
+              (r) => `
+              <tr>
+                <td>#${r.id}</td>
+                <td>${escapeHTML(r.product_name)}</td>
+                <td><strong>${escapeHTML(r.customer_name)}</strong></td>
+                <td style="color:#f59e0b;">${"★".repeat(r.rating)}</td>
+                <td>${escapeHTML(r.comment)}</td>
+                <td>${r.is_approved ? "Approved" : "Hidden"}</td>
+                <td>
+                  <button class="btn btn-edit" onclick="toggleReview(${r.id}, ${!r.is_approved})">${r.is_approved ? "Hide" : "Approve"}</button>
+                  <button class="btn btn-danger" onclick="deleteReview(${r.id})">Delete</button>
+                </td>
+              </tr>`
+            )
+            .join("")
+        : `<tr><td colspan="7" style="text-align:center;color:#64748b;">No customer reviews yet.</td></tr>`;
+    }
+
+    async function toggleReview(id, approve) {
+      await apiRequest(`/api/admin/reviews/${id}`, { method: "PUT", body: JSON.stringify({ is_approved: approve }) });
+      loadReviewsAdmin();
+    }
+
+    async function deleteReview(id) {
+      if (!confirm("Delete this review?")) return;
+      await apiRequest(`/api/admin/reviews/${id}`, { method: "DELETE" });
+      loadReviewsAdmin();
+    }
+
+    /* ---------------- 10. REPORTS (DETAILED REVENUE & NET PROFIT BREAKDOWNS) ---------------- */
+    async function loadReportsAdmin() {
+      cachedReportData = await apiRequest("/api/admin/reports");
+      const f = cachedReportData.financials;
+
+      document.getElementById("report-financials").innerHTML = `
+        <div class="stat-card"><span>Total Revenue</span><strong>${formatPKR(f.total_sales)}</strong></div>
+        <div class="stat-card cost-card"><span>Total Purchase Cost</span><strong>${formatPKR(f.total_cost)}</strong></div>
+        <div class="stat-card profit-highlight"><span>Total Net Profit</span><strong>${formatPKR(f.net_profit)}</strong></div>
+        <div class="stat-card profit-highlight"><span>Overall Profit Margin</span><strong>${f.profit_margin_pct}%</strong></div>
+        <div class="stat-card"><span>Card Online Payments</span><strong>${formatPKR(f.online_total)}</strong></div>
+        <div class="stat-card"><span>Cash on Delivery (COD)</span><strong>${formatPKR(f.cod_total)}</strong></div>
+        <div class="stat-card"><span>Paid Amount</span><strong>${formatPKR(f.paid_total)}</strong></div>
+        <div class="stat-card"><span>Pending Payment</span><strong>${formatPKR(f.pending_payment_total)}</strong></div>
+      `;
+
+      const catRows = cachedReportData.category_breakdown || [];
+      document.getElementById("report-category-breakdown").innerHTML = catRows.length
+        ? catRows
+            .map(
+              (c) => `
+              <tr>
+                <td><strong>${escapeHTML(c.category_name)}</strong></td>
+                <td>${c.units_sold}</td>
+                <td>${formatPKR(c.revenue)}</td>
+                <td>${formatPKR(c.cost)}</td>
+                <td class="${c.net_profit >= 0 ? "profit-pos" : "profit-neg"}">${formatPKR(c.net_profit)}</td>
+              </tr>`
+            )
+            .join("")
+        : `<tr><td colspan="5" style="text-align:center;color:#64748b;">No sales data yet.</td></tr>`;
+
+      const prodRows = cachedReportData.product_breakdown || [];
+      document.getElementById("report-product-breakdown").innerHTML = prodRows.length
+        ? prodRows
+            .map(
+              (p) => `
+              <tr>
+                <td><strong>${escapeHTML(p.product_name)}</strong></td>
+                <td>${p.units_sold}</td>
+                <td>${formatPKR(p.revenue)}</td>
+                <td>${formatPKR(p.cost)}</td>
+                <td class="${p.net_profit >= 0 ? "profit-pos" : "profit-neg"}">${formatPKR(p.net_profit)}</td>
+              </tr>`
+            )
+            .join("")
+        : `<tr><td colspan="5" style="text-align:center;color:#64748b;">No product sales yet.</td></tr>`;
+
+      const orderRows = cachedReportData.orders_table || [];
+      document.getElementById("report-orders-ledger").innerHTML = orderRows.length
+        ? orderRows
+            .map(
+              (o) => `
+              <tr>
+                <td><strong>#${o.id}</strong></td>
+                <td>${escapeHTML(o.customer_name)}</td>
+                <td>${o.payment_method === "ONLINE" ? "Card Online" : "COD"}</td>
+                <td>${formatPKR(o.total_amount)}</td>
+                <td>${formatPKR(o.total_cost)}</td>
+                <td class="${o.net_profit >= 0 ? "profit-pos" : "profit-neg"}">${formatPKR(o.net_profit)}</td>
+                <td>${escapeHTML(o.order_status)}</td>
+              </tr>`
+            )
+            .join("")
+        : `<tr><td colspan="7" style="text-align:center;color:#64748b;">No orders recorded yet.</td></tr>`;
+
+      const lowStock = cachedReportData.low_stock_products || [];
+      document.getElementById("report-low-stock").innerHTML = lowStock.length
+        ? lowStock
+            .map((p) => `<tr><td><strong>${escapeHTML(p.name)}</strong></td><td>${formatPKR(p.price)}</td><td style="color:#dc2626;font-weight:700;">${p.stock}</td></tr>`)
+            .join("")
+        : `<tr><td colspan="3" style="text-align:center;color:#15803d;">All products have healthy stock levels!</td></tr>`;
+    }
+
+    function downloadOrdersCSV() {
+      if (!cachedReportData || !cachedReportData.orders_table.length) {
+        alert("No orders available to export.");
+        return;
+      }
+      const headers = ["Order ID", "Customer Name", "Phone", "Payment Method", "Revenue PKR", "Cost PKR", "Net Profit PKR", "Status", "Created At"];
+      const rows = cachedReportData.orders_table.map((o) => [
+        o.id,
+        `"${(o.customer_name || "").replace(/"/g, '""')}"`,
+        `"${o.customer_phone || ""}"`,
+        o.payment_method === "ONLINE" ? "Debit/Credit Card" : "COD",
+        o.total_amount,
+        o.total_cost,
+        o.net_profit,
+        o.order_status,
+        o.created_at,
+      ]);
+      const csv = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "HEI_Revenue_Profit_Report.csv";
+      link.click();
+    }
+
+    /* ---------------- 11. LIVE CHAT INBOX ---------------- */
+    async function loadChatInbox() {
+      cachedThreads = await apiRequest("/api/admin/live-chat/conversations");
+      const list = document.getElementById("admin-chat-users");
+      if (!cachedThreads.length) {
+        list.innerHTML = `<p style="padding:14px;color:#64748b;font-size:13px;">No customer live chat messages yet.</p>`;
+        return;
+      }
+      list.innerHTML = cachedThreads
+        .map(
+          (t) => `
+          <div class="chat-user-row ${activeChatUserId === t.user_id ? "active" : ""}" onclick="openChatThread(${t.user_id})">
+            <strong style="font-size:14px;">${escapeHTML(t.customer_name)}</strong>
+            <div style="font-size:12px;color:#64748b;">${escapeHTML(t.customer_email || t.customer_phone)}</div>
+            <div style="font-size:12px;margin-top:4px;color:#334155;">${escapeHTML(t.last_message.slice(0, 48))}</div>
+          </div>`
+        )
+        .join("");
+    }
+
+    async function openChatThread(userId) {
+      activeChatUserId = userId;
+      const found = cachedThreads.find((t) => t.user_id === userId);
+      document.getElementById("active-chat-header").textContent = "Live Chat with: " + (found ? found.customer_name : "Customer #" + userId);
+      document.getElementById("admin-chat-input").disabled = false;
+      document.getElementById("admin-chat-send").disabled = false;
+
+      const msgs = await apiRequest(`/api/admin/live-chat/${userId}`);
+      const thread = document.getElementById("admin-chat-thread");
+      thread.innerHTML = msgs
+        .map(
+          (m) => `
+          <div class="bubble ${m.sender_role === "admin" ? "bubble-adm" : "bubble-cust"}">
+            <div style="font-size:11px;opacity:0.75;font-weight:700;">${escapeHTML(m.sender_name)}</div>
+            ${escapeHTML(m.message)}
+          </div>`
+        )
+        .join("");
+      thread.scrollTop = thread.scrollHeight;
+      loadChatInbox();
+    }
+
+    async function sendAdminChatReply(event) {
+      event.preventDefault();
+      if (!activeChatUserId) return;
+      const input = document.getElementById("admin-chat-input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      await apiRequest(`/api/admin/live-chat/${activeChatUserId}`, {
+        method: "POST",
+        body: JSON.stringify({ message: text }),
+      });
+      input.value = "";
+      openChatThread(activeChatUserId);
+    }
+
+    /* ---------------- 12. SUPPORT TICKETS ---------------- */
+    async function loadSupportAdmin() {
+      const tickets = await apiRequest("/api/admin/support");
+      const tbody = document.getElementById("support-tbody");
+      tbody.innerHTML = tickets.length
+        ? tickets
+            .map(
+              (t) => `
+              <tr>
+                <td>#${t.id}</td>
+                <td><strong>${escapeHTML(t.customer_name)}</strong></td>
+                <td>${escapeHTML(t.customer_phone)}<br /><span style="font-size:11px;color:#64748b;">${escapeHTML(t.customer_email || "")}</span></td>
+                <td><strong>${escapeHTML(t.subject)}</strong></td>
+                <td>${escapeHTML(t.message)}</td>
+                <td><strong>${escapeHTML(t.status)}</strong></td>
+                <td>
+                  <button class="btn btn-green" onclick="toggleTicket(${t.id}, '${t.status === "Open" ? "Resolved" : "Open"}')">
+                    Mark ${t.status === "Open" ? "Resolved" : "Open"}
+                  </button>
+                </td>
+              </tr>`
+            )
+            .join("")
+        : `<tr><td colspan="7" style="text-align:center;color:#64748b;">No support tickets yet.</td></tr>`;
+    }
+
+    async function toggleTicket(id, status) {
+      await apiRequest(`/api/admin/support/${id}`, { method: "PUT", body: JSON.stringify({ status }) });
+      loadSupportAdmin();
+    }
+
+    document.addEventListener("DOMContentLoaded", loadDashboard);
+  </script>
+</body>
+</html>

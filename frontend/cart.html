@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart &amp; Checkout | HEI - Horizone Engineering Innovation</title>
+  <link rel="icon" type="image/png" href="assets/hei-logo.png" />
+
+  <!-- =======================================================================
+       INTERNAL CSS (Cart & Checkout: COD + Debit/Credit Card Online ONLY)
+       Local wallets removed. Direct WhatsApp order confirmation included.
+       ======================================================================= -->
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background-color: #f6f8fb;
+      color: #1e293b;
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; }
+
+    /* Responsive Navbar (Calm Executive Style) */
+    .navbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand img { height: 50px; width: auto; display: block; }
+    .nav-toggle { display: none; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px 12px; font-size: 19px; cursor: pointer; }
+    .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; font-size: 14.5px; font-weight: 600; }
+    .nav-links a { color: #475569; padding: 5px 2px; }
+    .nav-links a:hover, .nav-links a.active { color: #0077b3; }
+    .cart-link { background: #0077b3; color: #ffffff !important; padding: 7px 12px !important; border-radius: 6px; }
+    .nav-pill { background: #0077b3; color: #fff !important; padding: 8px 15px !important; border-radius: 6px; font-size: 14px; }
+    .nav-admin-pill { background: #141923; }
+    .nav-profile-link { color: #0077b3 !important; background: #eef6fb; padding: 7px 12px !important; border-radius: 6px; font-size: 13.5px; }
+    .nav-logout-btn { background: #ffffff; color: #475569; border: 1px solid #cbd5e1; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13.5px; }
+    .nav-logout-btn:hover { background: #f1f5f9; color: #0f172a; }
+
+    /* Main Layout */
+    .container { max-width: 1240px; margin: 0 auto; padding: 32px 20px 48px; }
+    .page-title { font-size: clamp(22px, 2.4vw, 28px); color: #0f172a; margin-bottom: 20px; }
+    .checkout-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: start; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 22px; }
+    .card h2 { font-size: 18px; color: #0f172a; margin-bottom: 14px; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 420px; }
+    th, td { text-align: left; padding: 11px 8px; border-bottom: 1px solid #eef2f7; font-size: 14px; }
+    th { color: #64748b; font-size: 12px; text-transform: uppercase; }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn { width: 28px; height: 28px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 5px; cursor: pointer; font-weight: 700; }
+    .remove-btn { background: #f8fafc; color: #991b1b; border: 1px solid #e2e8f0; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: 600; }
+    .remove-btn:hover { background: #fef2f2; border-color: #fecaca; }
+    .total-bar { display: flex; justify-content: space-between; font-size: 20px; font-weight: 800; color: #0f172a; padding-top: 16px; }
+
+    /* Form & Card-Only Online Payment */
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #334155; }
+    .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; }
+    .card-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .payment-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .pay-option {
+      border: 2px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 10px;
+      cursor: pointer;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13.5px;
+      background: #ffffff;
+    }
+    .pay-option.selected { border-color: #0095da; background: #e8f5fc; color: #0077b3; }
+    .online-box {
+      display: none;
+      background: #f8fafc;
+      border: 1px solid #bfdbfe;
+      border-radius: 9px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+    .online-box.visible { display: block; }
+    .card-badge-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0369a1;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #dbeafe;
+    }
+    .btn-primary {
+      width: 100%;
+      background: #0077b3;
+      color: #ffffff;
+      border: none;
+      padding: 13px;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 46px;
+    }
+    .btn-primary:hover { background: #006194; }
+
+    /* Order Confirmation Box (Calm Muted Confirmation) */
+    .success-box {
+      display: none;
+      background: #ffffff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid #0077b3;
+      border-radius: 10px;
+      padding: 28px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .success-box.visible { display: block; }
+    .success-box h2 { color: #0f172a; border: none; margin-bottom: 10px; }
+    .success-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .btn-chat-order {
+      background: #141923;
+      color: #ffffff;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .btn-chat-order:hover { background: #1e293b; }
+
+    .footer { background: #141923; color: #cbd5e1; padding: 28px 20px 16px; margin-top: 44px; text-align: center; font-size: 13px; }
+    .footer a { color: #38bdf8; }
+
+    @media (max-width: 860px) { .checkout-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) {
+      .navbar { padding: 10px 16px; }
+      .brand img { height: 46px; }
+      .nav-toggle { display: inline-block; }
+      .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-top: 12px; border-top: 1px solid #e2e8f0; gap: 10px; }
+      .nav-links.open { display: flex; }
+      .payment-choice { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 1800px) {
+      .nav-inner, .container { max-width: 1480px; }
+      body { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== NAVIGATION BAR ===================== -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="HEI - Horizone Engineering Innovation">
+        <img src="assets/hei-logo.png" alt="HEI - Horizone Engineering Innovation Logo" />
+      </a>
+      <button type="button" class="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle Menu">&#9776;</button>
+      <nav class="nav-links" id="main-nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="services.html">Services &amp; Chat</a>
+        <a href="support.html">Customer Support</a>
+        <a href="cart.html" class="cart-link active">Cart (<span id="nav-cart-count">0</span>)</a>
+        <span id="nav-auth-slot"></span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CART & CHECKOUT ===================== -->
+  <main class="container">
+    <h1 class="page-title">Shopping Cart &amp; Checkout</h1>
+
+    <!-- Order Confirmation Receipt -->
+    <div class="success-box" id="order-success-box">
+      <h2>Order Confirmed! Thank You for Shopping with HEI</h2>
+      <p id="success-details" style="margin-bottom: 8px; color: #064e3b;"></p>
+      <div class="success-actions">
+        <a href="services.html" class="btn-chat-order">Message Team in Live Chat</a>
+        <a href="products.html" class="btn-primary" style="width:auto;padding:11px 20px;">Continue Shopping</a>
+        <a href="support.html#my-orders" style="padding:11px 16px;color:#065f46;font-weight:700;">Track My Orders &rarr;</a>
+      </div>
+    </div>
+
+    <div class="checkout-grid" id="checkout-wrapper">
+      <!-- LEFT: CART ITEMS -->
+      <div class="card">
+        <h2>1. Your Cart Items</h2>
+        <div class="table-wrap" id="cart-items-area"></div>
+        <div class="total-bar">
+          <span>Total Payable:</span>
+          <span id="cart-total-amount">PKR 0</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: DELIVERY & PAYMENT (COD OR DEBIT/CREDIT CARD ONLY) -->
+      <div class="card">
+        <h2>2. Delivery &amp; Payment</h2>
+        <form id="checkout-form" onsubmit="submitOrder(event)">
+          <div class="form-group">
+            <label for="cust-name">Full Name *</label>
+            <input type="text" id="cust-name" required placeholder="e.g., Ali Raza" />
+          </div>
+          <div class="form-group">
+            <label for="cust-phone">Phone Number *</label>
+            <input type="text" id="cust-phone" required placeholder="e.g., 0300-1234567" />
+          </div>
+          <div class="form-group">
+            <label for="cust-email">Email Address (Optional)</label>
+            <input type="email" id="cust-email" placeholder="e.g., customer@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label for="cust-address">Complete Delivery Address *</label>
+            <textarea id="cust-address" rows="2" required placeholder="House/Office #, Street, Sector/Road, Rawalpindi / Islamabad"></textarea>
+          </div>
+
+          <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Payment Method *</label>
+          <div class="payment-choice">
+            <div class="pay-option selected" id="opt-cod" onclick="choosePayment('COD')">
+              Cash on Delivery (COD)
+            </div>
+            <div class="pay-option" id="opt-online" onclick="choosePayment('ONLINE')">
+              Debit / Credit Card
+            </div>
+          </div>
+
+          <!-- CARD-ONLY ONLINE PAYMENT FIELDS (No Local Wallets) -->
+          <div class="online-box" id="online-payment-fields">
+            <div class="card-badge-line">
+              <span>Debit / Credit Card Checkout</span>
+              <span>VISA • MasterCard</span>
+            </div>
+            <div class="form-group">
+              <label for="card-holder">Cardholder Name *</label>
+              <input type="text" id="card-holder" placeholder="Name printed on card" />
+            </div>
+            <div class="form-group">
+              <label for="card-number">Card Number *</label>
+              <input type="text" id="card-number" maxlength="19" placeholder="4242 4242 4242 4242" oninput="formatCardInput(this)" />
+            </div>
+            <div class="card-row-2">
+              <div class="form-group">
+                <label for="card-expiry">Expiry (MM/YY) *</label>
+                <input type="text" id="card-expiry" maxlength="5" placeholder="08/28" />
+              </div>
+              <div class="form-group">
+                <label for="card-cvv">CVV *</label>
+                <input type="password" id="card-cvv" maxlength="4" placeholder="123" />
+              </div>
+            </div>
+            <p style="font-size:11.5px;color:#475569;">
+              Only the last 4 digits are saved for your payment receipt. Full card details are never stored.
+            </p>
+          </div>
+
+          <button type="submit" class="btn-primary" id="place-order-btn">Confirm &amp; Place Order</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    &copy; 2026 HEI - HORIZONE ENGINEERING INNOVATION |
+    <a href="support.html#return-policy">Return &amp; Warranty Policy</a> |
+    <a href="services.html">Live Chat Support</a>
+  </footer>
+
+  <!-- ===================== JAVASCRIPT LOGIC ===================== -->
+  <script src="config.js"></script>
+  <script>
+    let selectedPaymentMethod = "COD";
+
+    function prefillCustomerInfo() {
+      const user = getCurrentUser();
+      if (!user) return;
+      document.getElementById("cust-name").value = user.full_name || "";
+      document.getElementById("cust-phone").value = user.phone || "";
+      document.getElementById("cust-email").value = user.email || "";
+      document.getElementById("cust-address").value = user.address || "";
+    }
+
+    function formatCardInput(el) {
+      const digits = el.value.replace(/\D/g, "").slice(0, 16);
+      el.value = digits.replace(/(.{4})/g, "$1 ").trim();
+    }
+
+    function choosePayment(method) {
+      selectedPaymentMethod = method;
+      document.getElementById("opt-cod").classList.toggle("selected", method === "COD");
+      document.getElementById("opt-online").classList.toggle("selected", method === "ONLINE");
+      document.getElementById("online-payment-fields").classList.toggle("visible", method === "ONLINE");
+    }
+
+    function renderCart() {
+      const cart = getCart();
+      const area = document.getElementById("cart-items-area");
+      const totalEl = document.getElementById("cart-total-amount");
+
+      if (!cart.length) {
+        area.innerHTML = `
+          <p style="color:#64748b;padding:18px 0;">
+            Your shopping cart is empty.
+            <a href="products.html" style="color:#0095da;font-weight:700;">Browse Products &rarr;</a>
+          </p>`;
+        totalEl.textContent = "PKR 0";
+        return;
+      }
+
+      let total = 0;
+      const rows = cart
+        .map((item, idx) => {
+          const subtotal = item.price * item.quantity;
+          total += subtotal;
+          return `
+            <tr>
+              <td>
+                <a href="product.html?id=${item.id}" style="font-weight:700;color:#0f172a;">${escapeHTML(item.name)}</a><br />
+                <span style="font-size:12px;color:#64748b;">${formatPKR(item.price)} each</span>
+              </td>
+              <td>
+                <div class="qty-controls">
+                  <button type="button" class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+                  <span>${item.quantity}</span>
+                  <button type="button" class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+                </div>
+              </td>
+              <td><strong>${formatPKR(subtotal)}</strong></td>
+              <td><button type="button" class="remove-btn" onclick="removeItem(${idx})">Remove</button></td>
+            </tr>`;
+        })
+        .join("");
+
+      area.innerHTML = `
+        <table>
+          <thead>
+            <tr><th>Product</th><th>Qty</th><th>Subtotal</th><th></th></tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+      totalEl.textContent = formatPKR(total);
+    }
+
+    function changeQty(index, delta) {
+      const cart = getCart();
+      const item = cart[index];
+      if (!item) return;
+      const next = item.quantity + delta;
+      if (next <= 0) cart.splice(index, 1);
+      else if (next <= item.stock) item.quantity = next;
+      else {
+        alert("No more stock available for this product.");
+        return;
+      }
+      saveCart(cart);
+      renderCart();
+    }
+
+    function removeItem(index) {
+      const cart = getCart();
+      cart.splice(index, 1);
+      saveCart(cart);
+      renderCart();
+    }
+
+    async function submitOrder(event) {
+      event.preventDefault();
+      const cart = getCart();
+      if (!cart.length) {
+        alert("Please add at least one product to your cart first.");
+        return;
+      }
+
+      const isOnline = selectedPaymentMethod === "ONLINE";
+      let cardHolder = "";
+      let cardLast4 = "";
+
+      if (isOnline) {
+        cardHolder = document.getElementById("card-holder").value.trim();
+        const rawDigits = document.getElementById("card-number").value.replace(/\D/g, "");
+        const expiry = document.getElementById("card-expiry").value.trim();
+        const cvv = document.getElementById("card-cvv").value.replace(/\D/g, "");
+
+        if (!cardHolder || rawDigits.length < 12 || !expiry || cvv.length < 3) {
+          alert("Please fill in your Debit/Credit Cardholder Name, Card Number, Expiry (MM/YY), and CVV.");
+          return;
+        }
+        cardLast4 = rawDigits.slice(-4);
+      }
+
+      const btn = document.getElementById("place-order-btn");
+      btn.disabled = true;
+      btn.textContent = "Processing Order...";
+
+      const payload = {
+        customer_name: document.getElementById("cust-name").value.trim(),
+        customer_phone: document.getElementById("cust-phone").value.trim(),
+        customer_email: document.getElementById("cust-email").value.trim(),
+        shipping_address: document.getElementById("cust-address").value.trim(),
+        payment_method: selectedPaymentMethod,
+        payment_provider: isOnline ? "Debit / Credit Card" : "Cash on Delivery",
+        card_holder: cardHolder,
+        card_last4: cardLast4,
+        items: cart.map((c) => ({ product_id: c.id, quantity: c.quantity })),
+      };
+
+      try {
+        const res = await fetch(API_BASE_URL + "/api/orders", {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          alert(data.detail || "Order could not be placed.");
+          btn.disabled = false;
+          btn.textContent = "Confirm & Place Order";
+          return;
+        }
+
+        saveCart([]);
+        document.getElementById("checkout-wrapper").style.display = "none";
+        document.getElementById("order-success-box").classList.add("visible");
+        document.getElementById("success-details").innerHTML = `
+          Order ID: <strong>#${data.order.id}</strong> |
+          Total Payable: <strong>${formatPKR(data.order.total_amount)}</strong><br />
+          Payment Method: <strong>${escapeHTML(data.payment.provider)} (${escapeHTML(data.payment.payment_status)})</strong><br />
+          Reference: <strong>${escapeHTML(data.payment.transaction_ref)}</strong>
+        `;
+      } catch {
+        alert("Could not reach HEI server. Please try again.");
+        btn.disabled = false;
+        btn.textContent = "Confirm & Place Order";
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      prefillCustomerInfo();
+      renderCart();
+    });
+  </script>
+</body>
+</html>

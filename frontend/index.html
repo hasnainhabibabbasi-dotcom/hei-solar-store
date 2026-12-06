@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HEI - Horizone Engineering Innovation | Electronics, Appliances &amp; Solar</title>
+  <link rel="icon" type="image/png" href="assets/hei-logo.png" />
+
+  <!-- =======================================================================
+       INTERNAL CSS (Simple, Clean & Responsive Home Page Styling)
+       Brand Colors: HEI Blue (#0095DA), Dark Navy (#141923), Light Bg (#F4F7FA)
+       ======================================================================= -->
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #f4f7fa;
+      color: #1f2937;
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; }
+
+    /* Top Navigation Bar (Calm, Professional & Minimal) */
+    .navbar {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .brand img { height: 50px; width: auto; display: block; }
+    .nav-toggle {
+      display: none;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 19px;
+      cursor: pointer;
+      color: #1e293b;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+    .nav-links a { color: #475569; padding: 5px 2px; }
+    .nav-links a:hover, .nav-links a.active { color: #0077b3; }
+    .cart-link { background: #f1f5f9; color: #1e293b !important; padding: 7px 12px !important; border-radius: 6px; border: 1px solid #e2e8f0; }
+    .nav-pill { background: #0077b3; color: #ffffff !important; padding: 8px 15px !important; border-radius: 6px; font-size: 14px; }
+    .nav-admin-pill { background: #141923; }
+    .nav-profile-link { color: #0077b3 !important; background: #eef6fb; padding: 7px 12px !important; border-radius: 6px; font-size: 13.5px; }
+    .nav-logout-btn { background: #ffffff; color: #475569; border: 1px solid #cbd5e1; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13.5px; }
+    .nav-logout-btn:hover { background: #f1f5f9; color: #0f172a; }
+
+    /* Calm Executive Hero Banner */
+    .hero {
+      background-color: #141923;
+      color: #ffffff;
+      padding: 58px 20px;
+      text-align: center;
+      border-bottom: 3px solid #0077b3;
+    }
+    .hero-inner { max-width: 800px; margin: 0 auto; }
+    .hero-logo { height: clamp(76px, 9.5vw, 108px); width: auto; margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(24px, 2.8vw, 33px); font-weight: 700; margin-bottom: 10px; letter-spacing: -0.2px; }
+    .hero p { font-size: clamp(14.5px, 1.25vw, 16px); color: #cbd5e1; max-width: 640px; margin: 0 auto 26px; }
+    .hero-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 22px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 14.5px;
+      cursor: pointer;
+      border: none;
+      min-height: 44px;
+    }
+    .btn-primary { background: #0077b3; color: #ffffff; }
+    .btn-primary:hover { background: #006194; }
+    .btn-outline { background: transparent; color: #ffffff; border: 1.5px solid rgba(255, 255, 255, 0.7); }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.08); }
+    .btn-light { background: #f1f5f9; color: #1e293b; border: 1px solid #e2e8f0; }
+    .btn-light:hover { background: #e2e8f0; }
+
+    /* Page Container & Section Headings */
+    .container { max-width: 1240px; margin: 0 auto; padding: 42px 20px; }
+    .section-title { text-align: center; margin-bottom: 26px; }
+    .section-title h2 { font-size: clamp(21px, 2.3vw, 26px); color: #1a1f2b; margin-bottom: 5px; }
+    .section-title p { color: #6b7280; font-size: 14.5px; }
+
+    /* Clean Grids */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    /* Simple Category Cards (Calm Neutral Surface) */
+    .category-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid #e2e8f0;
+      transition: border-color 0.16s, box-shadow 0.16s;
+    }
+    .category-card:hover { border-color: #0077b3; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05); }
+    .category-card h3 { font-size: 16.5px; color: #0f172a; margin-bottom: 6px; }
+    .category-card p { font-size: 13.5px; color: #64748b; margin-bottom: 12px; }
+    .category-card span { color: #0077b3; font-weight: 600; font-size: 13.5px; }
+
+    /* Product Cards (Click opens dedicated product.html page) */
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+    }
+    .product-card:hover { border-color: #0095da; }
+    .thumb-wrap {
+      position: relative;
+      display: block;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f1f5f9;
+      aspect-ratio: 4 / 3;
+      margin-bottom: 12px;
+    }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .product-placeholder {
+      width: 100%;
+      height: 100%;
+      background: #e8f5fc;
+      color: #0077b3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      text-align: center;
+      padding: 10px;
+    }
+    .photo-count {
+      position: absolute;
+      bottom: 7px;
+      right: 7px;
+      background: rgba(20, 25, 35, 0.78);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .product-title { display: block; font-size: 16.5px; font-weight: 700; color: #1a1f2b; margin: 4px 0; }
+    .product-title:hover { color: #0095da; }
+    .price-tag { font-size: 19px; font-weight: 700; color: #0095da; margin: 6px 0; }
+    .small-muted { font-size: 13px; color: #6b7280; }
+    .card-btns { display: flex; gap: 8px; margin-top: 12px; }
+    .card-btns .btn { padding: 8px 10px; font-size: 13px; min-height: 38px; flex: 1; }
+
+    /* Solar Systems Comparison Section (Calm Muted Palette — No Flashy Colors) */
+    .compare-section { background: #ffffff; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 48px 20px; }
+    .system-card { border: 1px solid #e2e8f0; background: #f8fafc; }
+    .cost-badge { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 700; margin-bottom: 10px; background: #eef6fb; color: #0077b3; border: 1px solid #d4eaf7; }
+    .badge-low, .badge-mid, .badge-high { background: #eef6fb; color: #0077b3; }
+    .system-card h3 { font-size: 19px; margin-bottom: 10px; color: #0f172a; }
+    .system-card ul { padding-left: 18px; color: #475569; font-size: 14px; margin-bottom: 16px; }
+    .system-card li { margin-bottom: 6px; }
+
+    .empty-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      padding: 28px;
+      border-radius: 10px;
+      color: #4b5563;
+    }
+    .review-stars { color: #f59e0b; font-size: 16px; margin-bottom: 6px; }
+
+    /* Simple Footer (No Owner Names, No Phone Numbers, No Social Links) */
+    .footer { background: #141923; color: #d1d5db; padding: 38px 20px 18px; margin-top: 24px; }
+    .footer-grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid #2d3748;
+    }
+    .footer h4 { color: #ffffff; margin-bottom: 10px; font-size: 15px; }
+    .footer p, .footer li { font-size: 13.5px; margin-bottom: 6px; list-style: none; }
+    .footer a:hover { color: #0095da; }
+    .footer-bottom { text-align: center; padding-top: 14px; font-size: 13px; color: #9ca3af; }
+
+    /* Responsive Breakpoints (Mobile, Tablet, Desktop & TV) */
+    @media (max-width: 768px) {
+      .navbar { padding: 10px 16px; }
+      .brand img { height: 46px; }
+      .nav-toggle { display: inline-block; }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 12px;
+        border-top: 1px solid #e5e7eb;
+        gap: 10px;
+      }
+      .nav-links.open { display: flex; }
+      .hero { padding: 40px 16px; }
+      .container { padding: 30px 16px; }
+    }
+    @media (min-width: 1800px) {
+      .nav-inner, .container, .footer-grid { max-width: 1500px; }
+      body { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== 1. NAVIGATION BAR ===================== -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="HEI - Horizone Engineering Innovation">
+        <img src="assets/hei-logo.png" alt="HEI - Horizone Engineering Innovation Logo" />
+      </a>
+      <button type="button" class="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle Menu">&#9776;</button>
+      <nav class="nav-links" id="main-nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="products.html">Products</a>
+        <a href="services.html">Services &amp; Chat</a>
+        <a href="support.html">Customer Support</a>
+        <a href="cart.html" class="cart-link">Cart (<span id="nav-cart-count">0</span>)</a>
+        <span id="nav-auth-slot"></span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== 2. HERO BANNER ===================== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <img src="assets/hei-logo-dark.png" alt="HEI - Horizone Engineering Innovation Logo" class="hero-logo" />
+      <h1>Electronics, Home Appliances &amp; Solar Solutions</h1>
+      <p>
+        Shop Home Appliances, Kitchen Electronics, Lighting, Audio &amp; Video, Batteries, Inverters,
+        and Solar Panels — with Cash on Delivery, Card Checkout, and Live Chat support.
+      </p>
+      <div class="hero-buttons">
+        <a href="products.html" class="btn btn-primary">Shop Products</a>
+        <a href="services.html" class="btn btn-outline">Services &amp; Live Chat</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. PRODUCT CATEGORIES ===================== -->
+  <section class="container">
+    <div class="section-title">
+      <h2>Product Categories</h2>
+      <p>Choose a category to explore products</p>
+    </div>
+    <div class="grid-4" id="home-categories">
+      <div class="empty-box">Loading categories...</div>
+    </div>
+  </section>
+
+  <!-- ===================== 4. SOLAR SYSTEMS COMPARISON ===================== -->
+  <section class="compare-section">
+    <div class="container" style="padding: 0;">
+      <div class="section-title">
+        <h2>Solar Systems Comparison</h2>
+        <p>On-Grid, Hybrid, and Off-Grid options at a glance</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card system-card">
+          <span class="cost-badge badge-low">Less Cost</span>
+          <h3>On-Grid System</h3>
+          <ul>
+            <li><strong>Battery:</strong> Battery nahi lagti (no battery required).</li>
+            <li><strong>WAPDA:</strong> Works with WAPDA &amp; Net Metering.</li>
+            <li><strong>Best For:</strong> Lowering electricity bills at lowest cost.</li>
+          </ul>
+          <a href="services.html?ask=ongrid" class="btn btn-primary" style="font-size: 13px; padding: 8px 14px; min-height: 38px;">Ask About On-Grid</a>
+        </div>
+
+        <div class="card system-card mid">
+          <span class="cost-badge badge-mid">Mid Cost</span>
+          <h3>Hybrid System</h3>
+          <ul>
+            <li><strong>Battery:</strong> Backup ke liye battery store hoti hai.</li>
+            <li><strong>WAPDA:</strong> Runs with both WAPDA and battery backup.</li>
+            <li><strong>Best For:</strong> Homes &amp; offices needing backup during load shedding.</li>
+          </ul>
+          <a href="services.html?ask=hybrid" class="btn btn-primary" style="font-size: 13px; padding: 8px 14px; min-height: 38px;">Ask About Hybrid</a>
+        </div>
+
+        <div class="card system-card high">
+          <span class="cost-badge badge-high">Expensive</span>
+          <h3>Off-Grid System</h3>
+          <ul>
+            <li><strong>Battery:</strong> Battery lagana zaroori hai.</li>
+            <li><strong>WAPDA:</strong> WAPDA ki zaroorat nahi.</li>
+            <li><strong>Net Metering:</strong> Net metering nahi hoti.</li>
+          </ul>
+          <a href="services.html?ask=offgrid" class="btn btn-primary" style="font-size: 13px; padding: 8px 14px; min-height: 38px;">Ask About Off-Grid</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. LATEST PRODUCTS ===================== -->
+  <section class="container">
+    <div class="section-title">
+      <h2>Latest Products</h2>
+      <p>Click any product to view photos, specs, and reviews</p>
+    </div>
+    <div class="grid-4" id="home-products">
+      <div class="empty-box">Loading products...</div>
+    </div>
+  </section>
+
+  <!-- ===================== 6. CUSTOMER REVIEWS ===================== -->
+  <section class="container" style="padding-top: 0;" id="reviews-section">
+    <div class="section-title">
+      <h2>Customer Reviews</h2>
+      <p>Feedback from HEI buyers</p>
+    </div>
+    <div class="grid-3" id="home-reviews"></div>
+  </section>
+
+  <!-- ===================== 7. FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <img src="assets/hei-logo-dark.png" alt="HEI Logo" style="height: 62px; width: auto; margin-bottom: 10px;" />
+        <p>Home Appliances, Electronics, Solar Panels, Batteries, Inverters &amp; Installation Services.</p>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products &amp; Categories</a></li>
+          <li><a href="services.html">Services &amp; Live Chat</a></li>
+          <li><a href="support.html">Customer Support</a></li>
+          <li><a href="support.html#return-policy">Return &amp; Warranty Policy</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Support</h4>
+        <p><a href="services.html">Live Chat with HEI Team</a></p>
+        <p><a href="support.html">Submit a Support Ticket</a></p>
+        <p><strong>Email:</strong> <a href="mailto:horizonengineeringinovation@gmail.com">horizonengineeringinovation@gmail.com</a></p>
+      </div>
+
+      <div>
+        <h4>Our Offices</h4>
+        <p><strong>Head Office:</strong> Midway Centerum, 1st Floor, Office M-20, Murree Road, Rawalpindi</p>
+        <p><strong>Site Office:</strong> Main Samli Dam Road, Bhara Kahu, Islamabad</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2026 HEI - HORIZONE ENGINEERING INNOVATION. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- ===================== JAVASCRIPT LOGIC ===================== -->
+  <script src="config.js"></script>
+  <script>
+    async function loadHomePageData() {
+      // 1. Load Categories
+      try {
+        const res = await fetch(API_BASE_URL + "/api/categories");
+        const categories = await res.json();
+        const catEl = document.getElementById("home-categories");
+        catEl.innerHTML = categories.length
+          ? categories
+              .map(
+                (c) => `
+                <a href="products.html?category_id=${c.id}" class="card category-card">
+                  <div>
+                    <h3>${escapeHTML(c.name)}</h3>
+                    <p>${escapeHTML(c.description || "Browse products in this category.")}</p>
+                  </div>
+                  <span>Browse &rarr;</span>
+                </a>`
+              )
+              .join("")
+          : `<div class="empty-box">No categories available yet.</div>`;
+      } catch {
+        document.getElementById("home-categories").innerHTML =
+          `<div class="empty-box">Could not connect to HEI server.</div>`;
+      }
+
+      // 2. Load Latest Products (up to 8)
+      try {
+        const res = await fetch(API_BASE_URL + "/api/products");
+        const products = await res.json();
+        const prodEl = document.getElementById("home-products");
+        if (!products.length) {
+          prodEl.innerHTML = `
+            <div class="empty-box">
+              No products added yet. Sign in as Admin to add products.
+            </div>`;
+        } else {
+          window._homeProducts = products;
+          prodEl.innerHTML = products
+            .slice(0, 8)
+            .map((p) => {
+              const imgs = Array.isArray(p.images) && p.images.length ? p.images : p.image_url ? [p.image_url] : [];
+              return `
+                <div class="card product-card">
+                  <div>
+                    <a href="product.html?id=${p.id}" class="thumb-wrap">
+                      ${
+                        imgs.length
+                          ? `<img src="${escapeHTML(imgs[0])}" alt="${escapeHTML(p.name)}" />`
+                          : `<div class="product-placeholder">${escapeHTML(p.category_name)}</div>`
+                      }
+                      ${imgs.length > 1 ? `<span class="photo-count">${imgs.length} Photos</span>` : ""}
+                    </a>
+                    <span class="small-muted">${escapeHTML(p.category_name)}</span>
+                    <a href="product.html?id=${p.id}" class="product-title">${escapeHTML(p.name)}</a>
+                  </div>
+                  <div>
+                    <div class="price-tag">${formatPKR(p.price)}</div>
+                    <p class="small-muted">Stock: ${p.stock > 0 ? p.stock + " available" : "Out of Stock"}</p>
+                    <div class="card-btns">
+                      <a href="product.html?id=${p.id}" class="btn btn-light">Details</a>
+                      <button type="button" class="btn btn-primary" onclick="quickAdd(${p.id})" ${p.stock <= 0 ? "disabled" : ""}>Add to Cart</button>
+                    </div>
+                  </div>
+                </div>`;
+            })
+            .join("");
+        }
+      } catch {
+        document.getElementById("home-products").innerHTML = `<div class="empty-box">Unable to load products.</div>`;
+      }
+
+      // 3. Load Reviews
+      try {
+        const res = await fetch(API_BASE_URL + "/api/reviews");
+        const reviews = await res.json();
+        const sec = document.getElementById("reviews-section");
+        const revEl = document.getElementById("home-reviews");
+        if (!reviews.length) {
+          sec.style.display = "none";
+        } else {
+          revEl.innerHTML = reviews
+            .slice(0, 3)
+            .map(
+              (r) => `
+              <div class="card">
+                <div class="review-stars">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</div>
+                <p style="margin-bottom: 10px;">"${escapeHTML(r.comment)}"</p>
+                <strong>${escapeHTML(r.customer_name)}</strong>
+                <div class="small-muted">${escapeHTML(r.product_name || "HEI Customer")}</div>
+              </div>`
+            )
+            .join("");
+        }
+      } catch {
+        document.getElementById("reviews-section").style.display = "none";
+      }
+    }
+
+    function quickAdd(productId) {
+      const prod = (window._homeProducts || []).find((p) => p.id === productId);
+      if (prod) addProductToCart(prod, 1);
+    }
+
+    document.addEventListener("DOMContentLoaded", loadHomePageData);
+  </script>
+</body>
+</html>

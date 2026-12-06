@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services &amp; Live Chat | HEI - Horizone Engineering Innovation</title>
+  <link rel="icon" type="image/png" href="assets/hei-logo.png" />
+
+  <!-- =======================================================================
+       INTERNAL CSS (Services: Assistant Chatbot, Live Chat & WhatsApp Quotes)
+       Fully responsive across Mobile, Tablet, Laptop, Desktop & Large TV.
+       ======================================================================= -->
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background-color: #f6f8fb;
+      color: #1e293b;
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; }
+
+    /* Responsive Navbar (Calm Executive Style) */
+    .navbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand img { height: 50px; width: auto; display: block; }
+    .nav-toggle { display: none; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px 12px; font-size: 19px; cursor: pointer; }
+    .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; font-size: 14.5px; font-weight: 600; }
+    .nav-links a { color: #475569; padding: 5px 2px; }
+    .nav-links a:hover, .nav-links a.active { color: #0077b3; }
+    .cart-link { background: #f1f5f9; color: #1e293b !important; padding: 7px 12px !important; border-radius: 6px; border: 1px solid #e2e8f0; }
+    .nav-pill { background: #0077b3; color: #fff !important; padding: 8px 15px !important; border-radius: 6px; font-size: 14px; }
+    .nav-admin-pill { background: #141923; }
+    .nav-profile-link { color: #0077b3 !important; background: #eef6fb; padding: 7px 12px !important; border-radius: 6px; font-size: 13.5px; }
+    .nav-logout-btn { background: #ffffff; color: #475569; border: 1px solid #cbd5e1; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13.5px; }
+    .nav-logout-btn:hover { background: #f1f5f9; color: #0f172a; }
+
+    /* Header */
+    .page-header { background: #141923; color: #ffffff; padding: 36px 20px; text-align: center; }
+    .page-header h1 { font-size: clamp(24px, 2.8vw, 32px); margin-bottom: 6px; }
+    .page-header p { color: #cbd5e1; font-size: 15px; max-width: 720px; margin: 0 auto; }
+
+    /* Main Content */
+    .container { max-width: 1320px; margin: 0 auto; padding: 30px 20px 48px; }
+
+    /* Direct WhatsApp Order / Quotation Inquiry Banner */
+    .quote-banner {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-left: 5px solid #16a34a;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .quote-banner p { font-size: 14.5px; color: #334155; }
+    .btn-wa-quote {
+      background: #16a34a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .btn-wa-quote:hover { background: #15803d; }
+
+    .chat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+    .chat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 540px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .chat-header { background: #0077b3; color: #ffffff; padding: 16px 20px; }
+    .chat-header.dark { background: #141923; }
+    .chat-header h2 { font-size: 18px; margin-bottom: 2px; }
+    .chat-header p { font-size: 13px; opacity: 0.9; }
+
+    .quick-chips {
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .chip {
+      background: #e8f5fc;
+      color: #0077b3;
+      border: 1px solid #bae6fd;
+      padding: 6px 11px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip:hover { background: #0095da; color: #ffffff; }
+
+    .chat-messages {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      max-height: 370px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bubble { max-width: 85%; padding: 10px 14px; border-radius: 10px; font-size: 14px; white-space: pre-line; }
+    .bubble-bot, .bubble-admin { background: #ffffff; border: 1px solid #dbeafe; color: #1e293b; align-self: flex-start; }
+    .bubble-user { background: #0077b3; color: #ffffff; align-self: flex-end; }
+    .bubble-meta { font-size: 11px; opacity: 0.75; margin-bottom: 3px; font-weight: 700; }
+
+    .chat-input-bar { display: flex; gap: 8px; padding: 12px; border-top: 1px solid #e2e8f0; background: #ffffff; }
+    .chat-input-bar input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; }
+    .btn-send { background: #0077b3; color: #ffffff; border: none; padding: 10px 18px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    .btn-send:hover { background: #006194; }
+
+    .locked-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px 24px;
+      background: #f8fafc;
+    }
+    .lock-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #e8f5fc;
+      color: #0095da;
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .locked-box h3 { font-size: 19px; color: #0f172a; margin-bottom: 8px; }
+    .locked-box p { font-size: 14px; color: #475569; max-width: 360px; margin-bottom: 18px; }
+    .btn-login-link { background: #141923; color: #ffffff; padding: 12px 22px; border-radius: 8px; font-weight: 700; font-size: 14px; }
+
+    .footer { background: #141923; color: #cbd5e1; padding: 28px 20px 16px; margin-top: 40px; text-align: center; font-size: 13px; }
+    .footer a { color: #38bdf8; }
+
+    @media (max-width: 900px) { .chat-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) {
+      .navbar { padding: 10px 16px; }
+      .brand img { height: 46px; }
+      .nav-toggle { display: inline-block; }
+      .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-top: 12px; border-top: 1px solid #e2e8f0; gap: 10px; }
+      .nav-links.open { display: flex; }
+    }
+    @media (min-width: 1800px) {
+      .nav-inner, .container { max-width: 1520px; }
+      body { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== NAVIGATION BAR ===================== -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="HEI - Horizone Engineering Innovation">
+        <img src="assets/hei-logo.png" alt="HEI - Horizone Engineering Innovation Logo" />
+      </a>
+      <button type="button" class="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle Menu">&#9776;</button>
+      <nav class="nav-links" id="main-nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="services.html" class="active">Services &amp; Chat</a>
+        <a href="support.html">Customer Support</a>
+        <a href="cart.html" class="cart-link">Cart (<span id="nav-cart-count">0</span>)</a>
+        <span id="nav-auth-slot"></span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== PAGE HEADER ===================== -->
+  <section class="page-header">
+    <h1>HEI Engineering Services &amp; Live Chat</h1>
+    <p>Ask our assistant about electronics, appliances, or On-Grid / Hybrid / Off-Grid solar installations, or chat directly with our team</p>
+  </section>
+
+  <!-- ===================== MAIN CHAT INTERFACE ===================== -->
+  <main class="container">
+    <div class="chat-grid">
+      <!-- LEFT: PUBLIC ASSISTANT CHATBOT -->
+      <div class="chat-card">
+        <div class="chat-header">
+          <h2>1. HEI Service Assistant</h2>
+          <p>Instant answers on Solar Systems, Appliances, Payments &amp; Offices</p>
+        </div>
+
+        <div class="quick-chips">
+          <button type="button" class="chip" onclick="askBotQuick('Compare On-Grid, Hybrid and Off-Grid')">Compare Solar Systems</button>
+          <button type="button" class="chip" onclick="askBotQuick('Less cost bina battery system')">Low Cost / No Battery</button>
+          <button type="button" class="chip" onclick="askBotQuick('Load shedding backup hybrid system')">Backup / Load Shedding</button>
+          <button type="button" class="chip" onclick="askBotQuick('WAPDA nahi hai offgrid system')">No WAPDA Area</button>
+          <button type="button" class="chip" onclick="askBotQuick('Home appliances and electronics products')">Appliances &amp; Electronics</button>
+          <button type="button" class="chip" onclick="askBotQuick('Payment and return policy')">Payments &amp; Returns</button>
+        </div>
+
+        <div class="chat-messages" id="bot-messages">
+          <div class="bubble bubble-bot">
+            <div class="bubble-meta">HEI Assistant</div>
+            Assalam-o-Alaikum! Welcome to Horizone Engineering Innovation. Choose a topic above or ask anything about our electronics, appliances, or solar systems.
+          </div>
+        </div>
+
+        <form class="chat-input-bar" onsubmit="sendBotMessage(event)">
+          <input type="text" id="bot-input" placeholder="Ask about On-Grid, Hybrid, Appliances, Prices..." required />
+          <button type="submit" class="btn-send">Ask</button>
+        </form>
+      </div>
+
+      <!-- RIGHT: ACCOUNT-REQUIRED LIVE CHAT -->
+      <div class="chat-card">
+        <div class="chat-header dark">
+          <h2>2. Live Chat with HEI Team</h2>
+          <p>Direct messaging with our engineers &amp; admin (Account Required)</p>
+        </div>
+
+        <div class="locked-box" id="live-chat-locked" style="display: none;">
+          <div class="lock-icon">🔒</div>
+          <h3>Sign In Required for Live Chat</h3>
+          <p>
+            Please sign in or create a free customer account so our team can keep your conversation history and reply directly to you.
+          </p>
+          <a href="login.html?next=services.html" class="btn-login-link">Sign In / Create Free Account</a>
+        </div>
+
+        <div id="live-chat-active" style="display: none; flex: 1; flex-direction: column;">
+          <div class="chat-messages" id="live-messages">
+            <div class="bubble bubble-admin">
+              <div class="bubble-meta">HEI Team</div>
+              Loading your conversation...
+            </div>
+          </div>
+
+          <form class="chat-input-bar" onsubmit="sendLiveMessage(event)">
+            <input type="text" id="live-input" placeholder="Type your message to HEI Team..." required />
+            <button type="submit" class="btn-send" style="background: #141923;">Send</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    &copy; 2026 HEI - HORIZONE ENGINEERING INNOVATION |
+    <a href="support.html#return-policy">Return &amp; Warranty Policy</a> |
+    Head Office: Murree Road, Rawalpindi | Site Office: Bhara Kahu, Islamabad
+  </footer>
+
+  <!-- ===================== JAVASCRIPT LOGIC ===================== -->
+  <script src="config.js"></script>
+  <script>
+    function appendBotBubble(senderLabel, text, isUser) {
+      const box = document.getElementById("bot-messages");
+      const div = document.createElement("div");
+      div.className = "bubble " + (isUser ? "bubble-user" : "bubble-bot");
+      div.innerHTML = `<div class="bubble-meta">${escapeHTML(senderLabel)}</div>${escapeHTML(text)}`;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function askBotQuick(questionText) {
+      document.getElementById("bot-input").value = questionText;
+      await sendBotMessage(new Event("submit"));
+    }
+
+    async function sendBotMessage(event) {
+      event.preventDefault();
+      const input = document.getElementById("bot-input");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      appendBotBubble("You", text, true);
+
+      try {
+        const res = await fetch(API_BASE_URL + "/api/chatbot", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text }),
+        });
+        const data = await res.json();
+        appendBotBubble("HEI Assistant", data.reply || "Sorry, I did not understand.", false);
+      } catch {
+        appendBotBubble("HEI Assistant", "Could not connect to HEI server right now.", false);
+      }
+    }
+
+    let liveChatTimer = null;
+
+    function initLiveChat() {
+      const user = getCurrentUser();
+      const token = getAuthToken();
+
+      if (!user || !token) {
+        document.getElementById("live-chat-locked").style.display = "flex";
+        document.getElementById("live-chat-active").style.display = "none";
+        return;
+      }
+      document.getElementById("live-chat-locked").style.display = "none";
+      document.getElementById("live-chat-active").style.display = "flex";
+      loadLiveMessages();
+      liveChatTimer = setInterval(loadLiveMessages, 4000);
+    }
+
+    async function loadLiveMessages() {
+      try {
+        const res = await fetch(API_BASE_URL + "/api/live-chat", { headers: authHeaders() });
+        if (res.status === 401) {
+          clearInterval(liveChatTimer);
+          document.getElementById("live-chat-locked").style.display = "flex";
+          document.getElementById("live-chat-active").style.display = "none";
+          return;
+        }
+        const messages = await res.json();
+        const box = document.getElementById("live-messages");
+
+        if (!messages.length) {
+          box.innerHTML = `
+            <div class="bubble bubble-admin">
+              <div class="bubble-meta">HEI Team</div>
+              Welcome! Send us a message below for product guidance, installation quotations, or order follow-ups.
+            </div>`;
+          return;
+        }
+
+        box.innerHTML = messages
+          .map((m) => `
+            <div class="bubble ${m.sender_role === "customer" ? "bubble-user" : "bubble-admin"}">
+              <div class="bubble-meta">${escapeHTML(m.sender_name)}</div>
+              ${escapeHTML(m.message)}
+            </div>`)
+          .join("");
+        box.scrollTop = box.scrollHeight;
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function sendLiveMessage(event) {
+      event.preventDefault();
+      const input = document.getElementById("live-input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const res = await fetch(API_BASE_URL + "/api/live-chat", {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify({ message: text }),
+      });
+      if (!res.ok) {
+        alert("Please sign in again to send a live chat message.");
+        return;
+      }
+      input.value = "";
+      loadLiveMessages();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initLiveChat();
+
+      const ask = new URLSearchParams(window.location.search).get("ask");
+      if (ask) askBotQuick("Tell me about " + ask + " solar system");
+    });
+  </script>
+</body>
+</html>

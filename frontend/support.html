@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Support &amp; Return Policy | HEI - Horizone Engineering Innovation</title>
+  <link rel="icon" type="image/png" href="assets/hei-logo.png" />
+
+  <!-- =======================================================================
+       INTERNAL CSS (Customer Support, Offices, Order Tracking & Return Policy)
+       Direct Phone, Email, Office Locations & Support Ticket Form
+       ======================================================================= -->
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background-color: #f6f8fb;
+      color: #1e293b;
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; }
+
+    /* Responsive Navbar (Calm Executive Style) */
+    .navbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand img { height: 50px; width: auto; display: block; }
+    .nav-toggle { display: none; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px 12px; font-size: 19px; cursor: pointer; }
+    .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; font-size: 14.5px; font-weight: 600; }
+    .nav-links a { color: #475569; padding: 5px 2px; }
+    .nav-links a:hover, .nav-links a.active { color: #0077b3; }
+    .cart-link { background: #f1f5f9; color: #1e293b !important; padding: 7px 12px !important; border-radius: 6px; border: 1px solid #e2e8f0; }
+    .nav-pill { background: #0077b3; color: #fff !important; padding: 8px 15px !important; border-radius: 6px; font-size: 14px; }
+    .nav-admin-pill { background: #141923; }
+    .nav-profile-link { color: #0077b3 !important; background: #eef6fb; padding: 7px 12px !important; border-radius: 6px; font-size: 13.5px; }
+    .nav-logout-btn { background: #ffffff; color: #475569; border: 1px solid #cbd5e1; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13.5px; }
+    .nav-logout-btn:hover { background: #f1f5f9; color: #0f172a; }
+
+    /* Header */
+    .page-header { background: #141923; color: #ffffff; padding: 36px 20px; text-align: center; }
+    .page-header h1 { font-size: clamp(24px, 2.8vw, 32px); margin-bottom: 6px; }
+    .page-header p { color: #cbd5e1; font-size: 15px; max-width: 680px; margin: 0 auto; }
+
+    /* Main Container */
+    .container { max-width: 1320px; margin: 0 auto; padding: 32px 20px 48px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+    .card h2 { font-size: 20px; color: #0f172a; margin-bottom: 14px; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; }
+
+    .contact-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid #0077b3;
+      padding: 13px 15px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    .contact-item strong { display: block; color: #0f172a; font-size: 14.5px; }
+    .call-btn {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 5px;
+      background: #0077b3;
+      color: #ffffff;
+    }
+    .call-btn:hover { background: #006194; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #334155; }
+    .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; }
+    .btn-primary {
+      background: #0077b3;
+      color: #ffffff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      min-height: 44px;
+    }
+    .btn-primary:hover { background: #006194; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; min-width: 580px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+    th { background: #f8fafc; color: #475569; font-size: 12px; text-transform: uppercase; }
+    .status-badge { display: inline-block; padding: 3px 10px; border-radius: 14px; font-size: 12px; font-weight: 700; background: #e8f5fc; color: #0077b3; }
+
+    .policy-list { padding-left: 20px; font-size: 14.5px; color: #334155; }
+    .policy-list li { margin-bottom: 9px; }
+
+    .footer { background: #141923; color: #cbd5e1; padding: 28px 20px 16px; text-align: center; font-size: 13px; }
+    .footer a { color: #38bdf8; }
+
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) {
+      .navbar { padding: 10px 16px; }
+      .brand img { height: 46px; }
+      .nav-toggle { display: inline-block; }
+      .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-top: 12px; border-top: 1px solid #e2e8f0; gap: 10px; }
+      .nav-links.open { display: flex; }
+    }
+    @media (min-width: 1800px) {
+      .nav-inner, .container { max-width: 1520px; }
+      body { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== NAVIGATION BAR ===================== -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="HEI - Horizone Engineering Innovation">
+        <img src="assets/hei-logo.png" alt="HEI - Horizone Engineering Innovation Logo" />
+      </a>
+      <button type="button" class="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle Menu">&#9776;</button>
+      <nav class="nav-links" id="main-nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="services.html">Services &amp; Chat</a>
+        <a href="support.html" class="active">Customer Support</a>
+        <a href="cart.html" class="cart-link">Cart (<span id="nav-cart-count">0</span>)</a>
+        <span id="nav-auth-slot"></span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== PAGE HEADER ===================== -->
+  <section class="page-header">
+    <h1>Customer Support &amp; Return Policy</h1>
+    <p>Start a Live Chat, email our support desk, submit a ticket, or track your orders and warranty details</p>
+  </section>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="container">
+    <div class="grid-2">
+      <!-- LEFT: LIVE CHAT, EMAIL & OFFICES (No Personal Owner Names or Phone Numbers) -->
+      <div class="card" style="margin-bottom: 0;">
+        <h2>Support Channels &amp; Offices</h2>
+
+        <div class="contact-item">
+          <strong>Live Chat with HEI Team (Fastest)</strong>
+          Sign in to chat directly with our engineers and support staff.<br />
+          <a href="services.html" class="call-btn">Open Live Chat</a>
+        </div>
+
+        <div class="contact-item">
+          <strong>Official Support Email</strong>
+          <a href="mailto:horizonengineeringinovation@gmail.com" style="color: #0095da; font-weight: 600;">
+            horizonengineeringinovation@gmail.com
+          </a>
+        </div>
+
+        <div class="contact-item">
+          <strong>Head Office (Rawalpindi)</strong>
+          Midway Centerum, 1st Floor, Office M-20, Murree Road, Rawalpindi
+        </div>
+
+        <div class="contact-item">
+          <strong>Site Office (Islamabad)</strong>
+          Main Samli Dam Road, Bhara Kahu, Islamabad
+        </div>
+      </div>
+
+      <!-- RIGHT: CUSTOMER SUPPORT MESSAGE FORM -->
+      <div class="card" style="margin-bottom: 0;">
+        <h2>Submit a Support Ticket</h2>
+        <form id="support-form" onsubmit="submitSupport(event)">
+          <div class="form-group">
+            <label for="sup-name">Full Name *</label>
+            <input type="text" id="sup-name" required placeholder="Enter your name" />
+          </div>
+          <div class="form-group">
+            <label for="sup-phone">Phone Number *</label>
+            <input type="text" id="sup-phone" required placeholder="e.g., 0300-1234567" />
+          </div>
+          <div class="form-group">
+            <label for="sup-email">Email Address (Optional)</label>
+            <input type="email" id="sup-email" placeholder="your@email.com" />
+          </div>
+          <div class="form-group">
+            <label for="sup-subject">Subject *</label>
+            <input type="text" id="sup-subject" required placeholder="e.g., Warranty Claim / Delivery Update / Technical Query" />
+          </div>
+          <div class="form-group">
+            <label for="sup-message">Message *</label>
+            <textarea id="sup-message" rows="4" required placeholder="Describe how our team can help you..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Send Support Message</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- TRACK MY ORDERS SECTION -->
+    <div class="card" id="my-orders">
+      <h2>My Orders &amp; Installation Status</h2>
+      <div id="my-orders-area">
+        <p style="color:#64748b;font-size:14px;">Checking your account...</p>
+      </div>
+    </div>
+
+    <!-- RETURN & WARRANTY POLICY (Card/Bank Refund Only — No Local Wallets) -->
+    <div class="card" id="return-policy">
+      <h2>Return, Refund &amp; Warranty Policy</h2>
+      <ul class="policy-list">
+        <li><strong>7-Day Replacement / Return:</strong> Any damaged, defective, or wrong item (appliances, electronics, lighting, batteries, inverters, or solar panels) can be returned or exchanged within 7 days of delivery in original condition and packaging.</li>
+        <li><strong>Official Warranty Support:</strong> Covered electronics, appliances, inverters, panels, and batteries carry manufacturer warranty handled through HEI Head Office (Murree Road, Rawalpindi).</li>
+        <li><strong>Engineering &amp; Installation Support:</strong> For systems installed by HEI technicians, our team provides post-installation inspection and load testing.</li>
+        <li><strong>Card Refunds:</strong> Verified online Debit/Credit Card refunds are processed within 5 to 7 working days back to your original payment card or bank account.</li>
+        <li><strong>Return Assistance:</strong> Start a <a href="services.html" style="color:#0095da;font-weight:700;">Live Chat</a> or email <strong>horizonengineeringinovation@gmail.com</strong> with your Order ID.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="footer">
+    &copy; 2026 HEI - HORIZONE ENGINEERING INNOVATION |
+    <a href="services.html">Services &amp; Live Chat</a> |
+    <a href="products.html">Browse Products</a>
+  </footer>
+
+  <!-- ===================== JAVASCRIPT LOGIC ===================== -->
+  <script src="config.js"></script>
+  <script>
+    async function initSupportPage() {
+      const user = getCurrentUser();
+      const ordersArea = document.getElementById("my-orders-area");
+
+      if (user) {
+        document.getElementById("sup-name").value = user.full_name || "";
+        document.getElementById("sup-phone").value = user.phone || "";
+        document.getElementById("sup-email").value = user.email || "";
+
+        try {
+          const res = await fetch(API_BASE_URL + "/api/my-orders", { headers: authHeaders() });
+          if (!res.ok) throw new Error("Auth expired");
+          const orders = await res.json();
+          if (!orders.length) {
+            ordersArea.innerHTML = `<p style="color:#64748b;font-size:14px;">You have not placed any orders yet. <a href="products.html" style="color:#0095da;font-weight:700;">Browse Catalog &rarr;</a></p>`;
+            return;
+          }
+          ordersArea.innerHTML = `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Order #</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Payment</th>
+                    <th>Order Status</th>
+                    <th>Installation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${orders
+                    .map((o) => {
+                      const itemsText = (o.items || []).map((i) => `${i.product_name} (x${i.quantity})`).join(", ");
+                      const payText = o.payment ? `${o.payment.provider} (${o.payment.payment_status})` : o.payment_method;
+                      const implText = o.implementation ? `${o.implementation.status} (${o.implementation.system_type})` : "Not Scheduled";
+                      return `
+                        <tr>
+                          <td><strong>#${o.id}</strong></td>
+                          <td>${escapeHTML(itemsText)}</td>
+                          <td><strong>${formatPKR(o.total_amount)}</strong></td>
+                          <td>${escapeHTML(payText)}</td>
+                          <td><span class="status-badge">${escapeHTML(o.order_status)}</span></td>
+                          <td>${escapeHTML(implText)}</td>
+                        </tr>`;
+                    })
+                    .join("")}
+                </tbody>
+              </table>
+            </div>`;
+        } catch {
+          ordersArea.innerHTML = `<p style="color:#64748b;font-size:14px;">Please <a href="login.html?next=support.html" style="color:#0095da;font-weight:700;">sign in again</a> to view your orders.</p>`;
+        }
+      } else {
+        ordersArea.innerHTML = `<p style="color:#64748b;font-size:14px;">Please <a href="login.html?next=support.html" style="color:#0095da;font-weight:700;">sign in to your account</a> to track your orders and installation status.</p>`;
+      }
+    }
+
+    async function submitSupport(event) {
+      event.preventDefault();
+      const payload = {
+        customer_name: document.getElementById("sup-name").value.trim(),
+        customer_phone: document.getElementById("sup-phone").value.trim(),
+        customer_email: document.getElementById("sup-email").value.trim(),
+        subject: document.getElementById("sup-subject").value.trim(),
+        message: document.getElementById("sup-message").value.trim(),
+      };
+
+      try {
+        const res = await fetch(API_BASE_URL + "/api/support", {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          alert(data.detail || "Could not send support message.");
+          return;
+        }
+        alert(data.message);
+        document.getElementById("sup-subject").value = "";
+        document.getElementById("sup-message").value = "";
+      } catch {
+        alert("Could not connect to HEI server.");
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", initSupportPage);
+  </script>
+</body>
+</html>
