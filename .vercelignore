@@ -1,0 +1,10 @@
+.venv/
+.git/
+.github/
+docs/
+download.jpg
+WhatsApp Unknown*
+backend/.env
+backend/hei_local.db
+**/__pycache__/
+*.pyc

@@ -7,7 +7,7 @@
       and mobile navigation toggle.
    ============================================================================ */
 
-const LIVE_BACKEND_URL = "https://hei-solar-api.onrender.com";
+const LIVE_BACKEND_URL = "";
 
 const API_BASE_URL =
   window.location.hostname === "127.0.0.1" ||

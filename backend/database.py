@@ -29,7 +29,7 @@ load_dotenv(BASE_DIR / ".env")
 
 SUPABASE_URL = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
 SUPABASE_SERVICE_ROLE_KEY = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()
-LOCAL_DB_PATH = BASE_DIR / "hei_local.db"
+LOCAL_DB_PATH = Path("/tmp/hei_local.db") if os.getenv("VERCEL") else (BASE_DIR / "hei_local.db")
 
 # Expanded Electronics, Appliances & Solar Categories
 DEFAULT_CATEGORIES = [
