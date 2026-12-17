@@ -31,16 +31,12 @@ SUPABASE_URL = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
 SUPABASE_SERVICE_ROLE_KEY = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()
 LOCAL_DB_PATH = Path("/tmp/hei_local.db") if os.getenv("VERCEL") else (BASE_DIR / "hei_local.db")
 
-# Expanded Electronics, Appliances & Solar Categories
+# Solar Equipment & Installation Categories
 DEFAULT_CATEGORIES = [
-    ("Home Appliances", "Inverter ACs, refrigerators, washing machines, fans, dispensers, and voltage stabilizers."),
-    ("Kitchen Electronics", "Microwave ovens, air fryers, blenders, electric kettles, juicers, and kitchen essentials."),
-    ("Lighting & LEDs", "Energy-saving LED bulbs, panel lights, flood lights, smart lamps, and emergency lights."),
-    ("Batteries & Inverters", "On-Grid, Hybrid, and Off-Grid inverters along with tubular, lithium, and UPS batteries."),
-    ("Solar Plates (Panels)", "High-efficiency Mono PERC and N-Type solar panels for residential and commercial setups."),
-    ("Audio & Video", "Smart LED TVs, soundbars, Bluetooth speakers, home theater systems, and receivers."),
-    ("Copper Wires & Cables", "Pure copper DC/AC cables, electrical wiring rolls, breakers, and protection gear."),
-    ("Accessories & Gadgets", "Extension boards, surge protectors, adapters, power banks, remotes, and everyday electronics."),
+    ("Solar Panels", "High-efficiency Mono PERC and N-Type solar panels for residential and commercial setups."),
+    ("Solar Inverters", "On-Grid, Hybrid, and Off-Grid solar inverters for clean power conversion and net metering."),
+    ("Solar Batteries", "Tubular, lithium (LiFePO4), and deep-cycle solar backup batteries for uninterrupted power."),
+    ("Solar Cables & Accessories", "Pure copper DC/AC solar cables, MC4 connectors, breakers, mounting structures, and protection gear."),
 ]
 
 
@@ -412,7 +408,7 @@ class Database:
         return deleted
 
     # -------------------------------------------------------------------------
-    # SEED DEFAULT ADMIN ACCOUNT & EXPANDED ELECTRONICS/SOLAR CATEGORIES
+    # SEED DEFAULT ADMIN ACCOUNT & SOLAR CATEGORIES
     # -------------------------------------------------------------------------
     def seed_defaults(self) -> None:
         admin_email = os.getenv("ADMIN_EMAIL", "admin@hei.pk").strip().lower()

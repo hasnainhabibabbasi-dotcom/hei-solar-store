@@ -1,6 +1,6 @@
 -- ============================================================================
 -- HEI - HORIZONE ENGINEERING INNOVATION
--- Supabase PostgreSQL Database Schema (Electronics, Appliances & Solar Store)
+-- Supabase PostgreSQL Database Schema (Solar Installation, Inverters, Batteries & Cables Store)
 -- ============================================================================
 -- Best Practices Applied:
 -- 1. bigint generated always as identity primary keys on every table
@@ -22,7 +22,7 @@ create table if not exists public.users (
     created_at timestamptz not null default now()
 );
 
--- 2. PRODUCT CATEGORIES TABLE (Solar + General Electronics & Appliances)
+-- 2. PRODUCT CATEGORIES TABLE (Solar Equipment & Installation)
 create table if not exists public.categories (
     id bigint generated always as identity primary key,
     name text not null unique,
@@ -185,16 +185,12 @@ create policy "Public can read approved reviews" on public.reviews
     for select to anon, authenticated using (is_approved = true);
 
 -- ============================================================================
--- DEFAULT EXPANDED CATEGORIES (Solar + General Electronics & Appliances)
+-- DEFAULT SOLAR CATEGORIES
 -- ============================================================================
 insert into public.categories (name, description)
 values
-    ('Home Appliances', 'Inverter ACs, refrigerators, washing machines, fans, dispensers, and voltage stabilizers.'),
-    ('Kitchen Electronics', 'Microwave ovens, air fryers, blenders, electric kettles, juicers, and kitchen essentials.'),
-    ('Lighting & LEDs', 'Energy-saving LED bulbs, panel lights, flood lights, smart lamps, and emergency lights.'),
-    ('Batteries & Inverters', 'On-Grid, Hybrid, and Off-Grid inverters along with tubular, lithium, and UPS batteries.'),
-    ('Solar Plates (Panels)', 'High-efficiency Mono PERC and N-Type solar panels for residential and commercial setups.'),
-    ('Audio & Video', 'Smart LED TVs, soundbars, Bluetooth speakers, home theater systems, and receivers.'),
-    ('Copper Wires & Cables', 'Pure copper DC/AC cables, electrical wiring rolls, breakers, and protection gear.'),
-    ('Accessories & Gadgets', 'Extension boards, surge protectors, adapters, power banks, remotes, and everyday electronics.')
+    ('Solar Panels', 'High-efficiency Mono PERC and N-Type solar panels for residential and commercial setups.'),
+    ('Solar Inverters', 'On-Grid, Hybrid, and Off-Grid solar inverters for clean power conversion and net metering.'),
+    ('Solar Batteries', 'Tubular, lithium (LiFePO4), and deep-cycle solar backup batteries for uninterrupted power.'),
+    ('Solar Cables & Accessories', 'Pure copper DC/AC solar cables, MC4 connectors, breakers, mounting structures, and protection gear.')
 on conflict (name) do nothing;

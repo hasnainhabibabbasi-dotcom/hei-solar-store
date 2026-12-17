@@ -7,7 +7,7 @@ Connects the HTML/JS Frontend to Supabase (or Local SQLite fallback).
 
 Modules:
 1. Authentication (Customer Signup, Customer & Admin Login)
-2. Electronics, Appliances & Solar Catalog (Multi-Image Gallery + Specs + Reviews)
+2. Solar Equipment Catalog (Panels, Inverters, Batteries, Cables + Multi-Image Gallery + Specs + Reviews)
 3. Checkout & Orders (Cash on Delivery + Card-Only Online Payments + Profit Calc)
 4. Services (HEI Assistant Chatbot + Account-Required Live Chat)
 5. Customer Support (Support Queries & Order Tracking)
@@ -152,7 +152,7 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(
     title="HEI - Horizone Engineering Innovation API",
-    description="Electronics, Home Appliances, Solar Solutions & Admin Profit Tracking API",
+    description="Solar Panels, Inverters, Batteries, Cables, Installation Services & Admin Profit Tracking API",
     version="2.0.0",
     lifespan=lifespan,
 )
@@ -732,75 +732,78 @@ def cancel_my_order(order_id: int, user: Dict[str, Any] = Depends(require_user))
 # =============================================================================
 @app.post("/api/chatbot")
 def solar_chatbot(body: ChatbotRequest):
-    """Public HEI Assistant for Electronics, Appliances & Solar System Guidance."""
+    """Public HEI Assistant for Solar Installations, Panels, Inverters, Batteries & Cables."""
     msg = body.message.strip().lower()
 
-    if any(w in msg for w in ("compare", "difference", "farq", "types", "guide")) or (
+    if any(w in msg for w in ("compare", "difference", "types", "guide")) or (
         ("ongrid" in msg or "on-grid" in msg) and "hybrid" in msg
     ):
         return {
             "reply": (
                 "HEI Solar Systems Quick Comparison:\n\n"
-                "1) ON-GRID: Battery nahi lagti -> Less Cost (Sab se economical).\n"
-                "2) HYBRID: Backup ke liye battery store hoti hai -> Mid Cost (Load shedding ke liye best).\n"
-                "3) OFF-GRID: Battery zaroori hai, WAPDA ki zaroorat nahi, Net Metering nahi hoti -> Expensive.\n\n"
-                "Apna budget ya backup requirement batayein, ya electronics & appliances ke baray mein poochein!"
+                "1) ON-GRID: No battery required, works with utility grid (WAPDA) and Net Metering -> Lowest Cost (most economical option).\n"
+                "2) HYBRID: Includes battery storage for backup during power outages while working with the grid -> Medium Cost (best for load shedding).\n"
+                "3) OFF-GRID: Dedicated battery bank required, completely independent of the utility grid, no Net Metering -> Higher Cost (best for remote areas).\n\n"
+                "Share your budget or backup requirements, or ask about our solar panels, inverters, batteries, and cables!"
             ),
             "suggested_system": "Comparison",
         }
 
-    if any(w in msg for w in ("ongrid", "on-grid", "on grid", "less cost", "sasta", "kam budget", "low budget", "cheap", "bina battery", "without battery")):
+    if any(w in msg for w in ("ongrid", "on-grid", "on grid", "less cost", "low cost", "low budget", "cheap", "no battery", "without battery", "net metering")):
         return {
             "reply": (
                 "Recommendation: ON-GRID SOLAR SYSTEM\n\n"
-                "• Battery: Is mein battery nahi lagti.\n"
-                "• Cost: Less Cost (Lowest budget option).\n"
-                "• Best For: Stable WAPDA areas where your main goal is reducing monthly electricity bills via Net Metering."
+                "• Battery: No battery required.\n"
+                "• Cost: Lowest Cost (most budget-friendly option).\n"
+                "• Grid & Net Metering: Connects directly to the utility grid (WAPDA) with Net Metering support.\n"
+                "• Best For: Homes and businesses in stable grid areas looking to reduce monthly electricity bills."
             ),
             "suggested_system": "On-Grid",
         }
 
-    if any(w in msg for w in ("hybrid", "backup", "load shedding", "loadshedding", "bijli jati", "mid cost", "darmiyana", "medium")):
+    if any(w in msg for w in ("hybrid", "backup", "load shedding", "loadshedding", "outage", "mid cost", "medium")):
         return {
             "reply": (
                 "Recommendation: HYBRID SOLAR SYSTEM\n\n"
-                "• Battery: Backup ke liye battery store hoti hai aur load shedding mein ghar chalati hai.\n"
-                "• Cost: Mid Cost (Darmiyana kharcha).\n"
-                "• Best For: Homes & offices wanting both electricity savings and reliable battery backup."
+                "• Battery: Includes battery storage to keep your home or office powered during load shedding.\n"
+                "• Cost: Medium Cost (balanced investment).\n"
+                "• Grid & Backup: Seamlessly combines solar generation, utility grid (WAPDA), and battery backup.\n"
+                "• Best For: Homes and offices wanting both lower electricity bills and reliable backup power."
             ),
             "suggested_system": "Hybrid",
         }
 
-    if any(w in msg for w in ("offgrid", "off-grid", "off grid", "wapda nahi", "no wapda", "wapda zarorat", "gaoon", "village", "farm", "expensive", "net metering ni")):
+    if any(w in msg for w in ("offgrid", "off-grid", "off grid", "no wapda", "without grid", "without utility", "remote", "village", "farm", "expensive")):
         return {
             "reply": (
                 "Recommendation: OFF-GRID SOLAR SYSTEM\n\n"
-                "• Battery: Battery lagana ZAROORI hai.\n"
-                "• WAPDA & Net Metering: WAPDA ki zaroorat nahi hoti aur Net Metering nahi hoti.\n"
-                "• Cost: Expensive (Dedicated battery bank ki wajah se).\n"
-                "• Best For: Remote sites, farmhouses, and areas without WAPDA grid access."
+                "• Battery: Dedicated battery bank is required for day and night power.\n"
+                "• Grid & Net Metering: Works independently without utility grid (WAPDA) access; Net Metering is not supported.\n"
+                "• Cost: Higher Cost (due to the full-capacity battery bank).\n"
+                "• Best For: Remote sites, farmhouses, and areas without utility grid electricity."
             ),
             "suggested_system": "Off-Grid",
         }
 
-    if any(w in msg for w in ("product", "appliance", "kitchen", "tv", "light", "led", "ac", "fridge", "panel", "plate", "battery", "wire", "copper", "inverter", "price", "rate", "qeemat")):
+    if any(w in msg for w in ("product", "catalog", "panel", "plate", "battery", "batteries", "cable", "wire", "copper", "inverter", "price", "rate", "cost", "accessor")):
         products = db.select("products")
         if products:
             sample = "\n".join([f"• {p['name']} — PKR {int(p['price']):,}" for p in products[:6]])
             return {
                 "reply": (
-                    f"Here are some items currently available at HEI Store:\n{sample}\n\n"
-                    "Explore all Electronics, Home Appliances, Lighting, Batteries, Inverters & Solar Plates on our Products page!"
+                    f"Here are some solar products currently available at HEI Store:\n{sample}\n\n"
+                    "Explore all Solar Panels, Inverters, Batteries & Solar Cables on our Products page!"
                 ),
                 "suggested_system": None,
             }
         return {
             "reply": (
-                "HEI Store offers a wide range of Electronics, Appliances & Solar Equipment:\n"
-                "• Home Appliances & Kitchen Electronics\n"
-                "• Lighting & LEDs, Audio & Video, Accessories\n"
-                "• Solar Plates, Batteries & Inverters, Copper Wires & Cables\n\n"
-                "Browse the Products page to view photos, specs, and prices!"
+                "HEI Store specializes exclusively in Solar Energy Equipment & Installations:\n"
+                "• Solar Panels (Mono PERC & N-Type)\n"
+                "• Solar Inverters (On-Grid, Hybrid & Off-Grid)\n"
+                "• Solar Batteries (Tubular & Lithium LiFePO4)\n"
+                "• Pure Copper DC/AC Solar Cables, Breakers & Mounting Accessories\n\n"
+                "Browse the Products page to view photos, technical specifications, and prices!"
             ),
             "suggested_system": None,
         }
@@ -809,7 +812,7 @@ def solar_chatbot(body: ChatbotRequest):
         return {
             "reply": (
                 "HEI - HORIZONE ENGINEERING INNOVATION Contact & Offices:\n\n"
-                "• Live Chat: Sign in on this page to message our team directly\n"
+                "• Live Chat: Sign in on this page to message our solar engineering team directly\n"
                 "• Email: horizonengineeringinovation@gmail.com\n"
                 "• Head Office: Midway Centerum, 1st Floor, Office M-20, Murree Road, Rawalpindi\n"
                 "• Site Office: Main Samli Dam Road, Bhara Kahu, Islamabad"
@@ -822,26 +825,26 @@ def solar_chatbot(body: ChatbotRequest):
             "reply": (
                 "Payments & Return Policy:\n\n"
                 "• Accepted Payments: Cash on Delivery (COD) and Debit / Credit Card online payments.\n"
-                "• Returns: Eligible damaged or incorrect items can be returned or replaced within 7 days in original packaging.\n"
+                "• Returns: Eligible damaged or incorrect solar items can be returned or replaced within 7 days in original packaging.\n"
                 "• See our Customer Support page for complete warranty and return terms."
             ),
             "suggested_system": None,
         }
 
-    if re.search(r"\b(hello|hi|salam|assalam|aoa|hey)\b", msg):
+    if re.search(r"\b(hello|hi|hey|greetings)\b", msg):
         return {
             "reply": (
-                "Assalam-o-Alaikum! Welcome to HEI (Horizone Engineering Innovation).\n\n"
-                "Aap hamare Home Appliances, Electronics, ya Solar Systems (On-Grid, Hybrid, Off-Grid) ke baray mein koi bhi sawal pooch sakte hain!"
+                "Hello! Welcome to HEI (Horizone Engineering Innovation).\n\n"
+                "Feel free to ask any question about our Solar Installations (On-Grid, Hybrid, Off-Grid), Solar Panels, Inverters, Batteries, or Solar Cables!"
             ),
             "suggested_system": None,
         }
 
     return {
         "reply": (
-            "Thank you for reaching out! For detailed pricing, stock checks, or installation estimates:\n\n"
-            "• Ask about 'On-Grid', 'Hybrid', 'Off-Grid', 'Appliances', or 'Payment'\n"
-            "• Sign in on the right to start a Live Chat directly with our team\n"
+            "Thank you for reaching out! For solar pricing, equipment stock, or installation estimates:\n\n"
+            "• Ask about 'On-Grid', 'Hybrid', 'Off-Grid', 'Inverters', 'Batteries', 'Cables', or 'Payment'\n"
+            "• Sign in on the right to start a Live Chat directly with our solar engineers\n"
             "• Or email us at horizonengineeringinovation@gmail.com"
         ),
         "suggested_system": None,

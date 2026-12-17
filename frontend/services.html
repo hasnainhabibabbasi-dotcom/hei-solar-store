@@ -200,8 +200,8 @@
 
   <!-- ===================== PAGE HEADER ===================== -->
   <section class="page-header">
-    <h1>HEI Engineering Services &amp; Live Chat</h1>
-    <p>Ask our assistant about electronics, appliances, or On-Grid / Hybrid / Off-Grid solar installations, or chat directly with our team</p>
+    <h1>HEI Solar Services &amp; Live Chat</h1>
+    <p>Ask our assistant about On-Grid, Hybrid, or Off-Grid solar installations, panels, inverters, batteries, and cables, or chat directly with our team</p>
   </section>
 
   <!-- ===================== MAIN CHAT INTERFACE ===================== -->
@@ -210,28 +210,28 @@
       <!-- LEFT: PUBLIC ASSISTANT CHATBOT -->
       <div class="chat-card">
         <div class="chat-header">
-          <h2>1. HEI Service Assistant</h2>
-          <p>Instant answers on Solar Systems, Appliances, Payments &amp; Offices</p>
+          <h2>1. HEI Solar Assistant</h2>
+          <p>Instant answers on Solar Systems, Inverters, Batteries, Cables &amp; Offices</p>
         </div>
 
         <div class="quick-chips">
-          <button type="button" class="chip" onclick="askBotQuick('Compare On-Grid, Hybrid and Off-Grid')">Compare Solar Systems</button>
-          <button type="button" class="chip" onclick="askBotQuick('Less cost bina battery system')">Low Cost / No Battery</button>
-          <button type="button" class="chip" onclick="askBotQuick('Load shedding backup hybrid system')">Backup / Load Shedding</button>
-          <button type="button" class="chip" onclick="askBotQuick('WAPDA nahi hai offgrid system')">No WAPDA Area</button>
-          <button type="button" class="chip" onclick="askBotQuick('Home appliances and electronics products')">Appliances &amp; Electronics</button>
+          <button type="button" class="chip" onclick="askBotQuick('Compare On-Grid, Hybrid and Off-Grid solar systems')">Compare Solar Systems</button>
+          <button type="button" class="chip" onclick="askBotQuick('Low cost On-Grid solar system without battery')">Low Cost / No Battery</button>
+          <button type="button" class="chip" onclick="askBotQuick('Hybrid solar system with battery backup for load shedding')">Battery Backup / Hybrid</button>
+          <button type="button" class="chip" onclick="askBotQuick('Off-Grid solar system for areas without utility grid')">Off-Grid / Remote Area</button>
+          <button type="button" class="chip" onclick="askBotQuick('Solar panels, inverters, batteries and cables catalog')">Panels, Batteries &amp; Cables</button>
           <button type="button" class="chip" onclick="askBotQuick('Payment and return policy')">Payments &amp; Returns</button>
         </div>
 
         <div class="chat-messages" id="bot-messages">
           <div class="bubble bubble-bot">
             <div class="bubble-meta">HEI Assistant</div>
-            Assalam-o-Alaikum! Welcome to Horizone Engineering Innovation. Choose a topic above or ask anything about our electronics, appliances, or solar systems.
+            Hello! Welcome to Horizone Engineering Innovation. Choose a topic above or ask anything about our solar installations, panels, inverters, batteries, or cables.
           </div>
         </div>
 
         <form class="chat-input-bar" onsubmit="sendBotMessage(event)">
-          <input type="text" id="bot-input" placeholder="Ask about On-Grid, Hybrid, Appliances, Prices..." required />
+          <input type="text" id="bot-input" placeholder="Ask about On-Grid, Hybrid, Off-Grid, Inverters, Batteries, Cables..." required />
           <button type="submit" class="btn-send">Ask</button>
         </form>
       </div>
