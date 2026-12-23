@@ -39,6 +39,106 @@ DEFAULT_CATEGORIES = [
     ("Solar Cables & Accessories", "Pure copper DC/AC solar cables, MC4 connectors, breakers, mounting structures, and protection gear."),
 ]
 
+# Sample Solar Products (auto-seeded only when the products table is empty)
+DEFAULT_PRODUCTS = [
+    {
+        "category": "Solar Panels",
+        "name": "Longi Hi-MO 6 585W N-Type Bifacial Solar Panel",
+        "description": "Tier-1 N-Type bifacial monocrystalline solar panel delivering high yield even in low-light and high-temperature conditions. Ideal for residential and commercial rooftop arrays.",
+        "specifications": "Brand: Longi Solar\nRated Power: 585W\nCell Technology: N-Type Monocrystalline Bifacial\nModule Efficiency: 22.8%\nProduct Warranty: 12 Years\nPerformance Warranty: 25 Years Linear",
+        "solar_type": "ongrid",
+        "purchase_price": 18500,
+        "price": 22500,
+        "stock": 45,
+        "image_url": "assets/prod-solar-panel.jpg",
+        "images": ["assets/prod-solar-panel.jpg", "assets/hero-solar.jpg"],
+    },
+    {
+        "category": "Solar Panels",
+        "name": "Jinko Tiger Neo 575W TOPCon Solar Panel",
+        "description": "High-efficiency N-Type TOPCon half-cut solar panel engineered for low degradation, anti-PID protection, and reliable year-round power generation.",
+        "specifications": "Brand: Jinko Solar\nRated Power: 575W\nCell Type: N-Type TOPCon Half-Cut\nModule Efficiency: 22.3%\nFrame: Anodized Aluminum Alloy\nWarranty: 12 Years Product / 25 Years Linear",
+        "solar_type": "hybrid",
+        "purchase_price": 17800,
+        "price": 21500,
+        "stock": 60,
+        "image_url": "assets/prod-solar-panel.jpg",
+        "images": ["assets/prod-solar-panel.jpg", "assets/solar-installation.jpg"],
+    },
+    {
+        "category": "Solar Inverters",
+        "name": "Inverex Nitrox 6kW IP65 Hybrid Solar Inverter",
+        "description": "Weatherproof IP65 hybrid solar inverter with dual MPPT trackers, seamless load-shedding switchover, Net Metering support, and smart Wi-Fi monitoring.",
+        "specifications": "Brand: Inverex\nRated Power: 6000W (Single Phase)\nSystem Mode: Hybrid with Net Metering\nIngress Protection: IP65 Waterproof & Dustproof\nMPPT Trackers: Dual MPPT\nWarranty: 5 Years Official",
+        "solar_type": "hybrid",
+        "purchase_price": 245000,
+        "price": 285000,
+        "stock": 14,
+        "image_url": "assets/prod-hybrid-inverter.jpg",
+        "images": ["assets/prod-hybrid-inverter.jpg"],
+    },
+    {
+        "category": "Solar Inverters",
+        "name": "Sungrow 10kW Three-Phase On-Grid String Inverter",
+        "description": "Commercial-grade 10kW three-phase grid-tied string inverter designed for maximum export efficiency, silent cooling, and Net Metering compliance.",
+        "specifications": "Brand: Sungrow\nRated Power: 10kW Three-Phase\nSystem Mode: On-Grid Net Metering\nMax Efficiency: 98.6%\nMonitoring: Built-in Wi-Fi App\nWarranty: 5 Years Official",
+        "solar_type": "ongrid",
+        "purchase_price": 215000,
+        "price": 255000,
+        "stock": 10,
+        "image_url": "assets/prod-ongrid-inverter.jpg",
+        "images": ["assets/prod-ongrid-inverter.jpg"],
+    },
+    {
+        "category": "Solar Inverters",
+        "name": "Fronus 8kW Off-Grid Dual-MPPT Solar Inverter",
+        "description": "Heavy-duty pure sine wave off-grid solar inverter built for farmhouses and independent sites running continuously from solar panels and battery banks.",
+        "specifications": "Brand: Fronus\nRated Power: 8000W\nSystem Mode: Off-Grid Backup\nBattery Voltage: 48V DC\nOutput Waveform: Pure Sine Wave\nWarranty: 2 Years Official",
+        "solar_type": "offgrid",
+        "purchase_price": 165000,
+        "price": 198000,
+        "stock": 12,
+        "image_url": "assets/prod-hybrid-inverter.jpg",
+        "images": ["assets/prod-hybrid-inverter.jpg", "assets/prod-ongrid-inverter.jpg"],
+    },
+    {
+        "category": "Solar Batteries",
+        "name": "Pylontech 5.12kWh 48V LiFePO4 Lithium Solar Battery",
+        "description": "Compact wall-mountable lithium iron phosphate battery pack with intelligent BMS protection, rapid solar charging, and 6000+ deep cycles for long-term backup.",
+        "specifications": "Brand: Pylontech\nCapacity: 5.12kWh (48V / 100Ah)\nChemistry: Lithium Iron Phosphate (LiFePO4)\nCycle Life: 6000+ Cycles at 90% DoD\nMounting: Wall-Mount or Rack-Mount\nWarranty: 7 Years Official",
+        "solar_type": "hybrid",
+        "purchase_price": 235000,
+        "price": 275000,
+        "stock": 18,
+        "image_url": "assets/prod-lithium-battery.jpg",
+        "images": ["assets/prod-lithium-battery.jpg"],
+    },
+    {
+        "category": "Solar Batteries",
+        "name": "Phoenix TX-2500 230Ah Tall Tubular Solar Battery",
+        "description": "Heavy-duty deep-cycle tall tubular solar battery engineered for long power outages, high thermal tolerance, and dependable hybrid or off-grid backup.",
+        "specifications": "Brand: Phoenix\nCapacity: 230Ah / 12V\nType: Deep-Cycle Tall Tubular\nIdeal For: Hybrid & Off-Grid Battery Banks\nMaintenance: Low Water-Loss Float Caps\nWarranty: 1 Year Official",
+        "solar_type": "offgrid",
+        "purchase_price": 54000,
+        "price": 64500,
+        "stock": 28,
+        "image_url": "assets/prod-tubular-battery.jpg",
+        "images": ["assets/prod-tubular-battery.jpg"],
+    },
+    {
+        "category": "Solar Cables & Accessories",
+        "name": "6mm Pure Copper DC Solar Cable (100m) + MC4 & SPD Kit",
+        "description": "TUV-certified 99.9% tinned pure copper 6mm DC solar PV cable bundle (50m Red + 50m Black) complete with waterproof MC4 connectors and a 1000V DC surge breaker.",
+        "specifications": "Conductor: 99.9% Tinned Pure Copper (6mm2)\nInsulation: UV & Weatherproof Dual-Layer XLPE\nLength: 100 Meters (50m Red + 50m Black)\nIncluded Accessories: 4x Waterproof MC4 Pairs + 1000V DC Breaker\nStandard: TUV EN 50618 Solar PV Certified",
+        "solar_type": "general",
+        "purchase_price": 24000,
+        "price": 31000,
+        "stock": 35,
+        "image_url": "assets/prod-solar-cables.jpg",
+        "images": ["assets/prod-solar-cables.jpg"],
+    },
+]
+
 
 class Database:
     """Unified CRUD helper for Supabase PostgREST and Local SQLite."""
@@ -429,11 +529,36 @@ class Database:
                 },
             )
 
-        existing_cats = {c["name"] for c in self.select("categories")}
+        existing_cats = {c["name"]: c["id"] for c in self.select("categories")}
         for name, desc in DEFAULT_CATEGORIES:
             if name not in existing_cats:
                 try:
-                    self.insert("categories", {"name": name, "description": desc})
+                    created = self.insert("categories", {"name": name, "description": desc})
+                    existing_cats[name] = created["id"]
+                except Exception:
+                    pass
+
+        if not self.select("products"):
+            for item in DEFAULT_PRODUCTS:
+                cat_id = existing_cats.get(item["category"])
+                if not cat_id:
+                    continue
+                try:
+                    self.insert(
+                        "products",
+                        {
+                            "category_id": cat_id,
+                            "name": item["name"],
+                            "description": item["description"],
+                            "specifications": item["specifications"],
+                            "solar_type": item["solar_type"],
+                            "purchase_price": item["purchase_price"],
+                            "price": item["price"],
+                            "stock": item["stock"],
+                            "image_url": item["image_url"],
+                            "images": item["images"],
+                        },
+                    )
                 except Exception:
                     pass
 

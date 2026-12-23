@@ -1,39 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HEI - Horizone Engineering Innovation | Solar Installation, Inverters, Batteries &amp; Cables</title>
   <link rel="icon" type="image/png" href="assets/hei-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- =======================================================================
-       INTERNAL CSS (Simple, Clean & Responsive Home Page Styling)
-       Brand Colors: HEI Blue (#0095DA), Dark Navy (#141923), Light Bg (#F4F7FA)
+       INTERNAL CSS (Modern Solar Engineering Storefront — Fully Responsive)
+       Brand Palette: HEI Blue (#0095DA), Deep Navy (#0B1324), Clean Slate (#F5F8FC)
        ======================================================================= -->
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { overflow-x: clip; }
-    body {
-      font-family: "Segoe UI", Arial, sans-serif;
-      background-color: #f4f7fa;
-      color: #1f2937;
-      line-height: 1.6;
+    :root {
+      --hei-blue: #0095da;
+      --hei-blue-dark: #0074ab;
+      --hei-navy: #0b1324;
+      --hei-navy-soft: #15213a;
+      --hei-amber: #f59e0b;
+      --hei-emerald: #10b981;
+      --hei-bg: #f5f8fc;
+      --hei-surface: #ffffff;
+      --hei-border: #e2e8f0;
+      --hei-text: #0f172a;
+      --hei-muted: #475569;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 2px 10px rgba(11, 19, 36, 0.05);
+      --shadow-md: 0 12px 30px rgba(11, 19, 36, 0.08);
+      --shadow-lg: 0 20px 48px rgba(11, 19, 36, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
       overflow-x: clip;
     }
-    a { text-decoration: none; color: inherit; }
-    img { max-width: 100%; }
 
-    /* Top Navigation Bar (Calm, Professional & Minimal) */
+    body {
+      font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--hei-bg);
+      color: var(--hei-text);
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ==================== 1. FROSTED STICKY NAVBAR ==================== */
     .navbar {
-      background-color: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
       padding: 12px 24px;
       position: sticky;
       top: 0;
       z-index: 100;
+      box-shadow: 0 2px 14px rgba(11, 19, 36, 0.04);
     }
+
     .nav-inner {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -41,17 +86,23 @@
       flex-wrap: wrap;
       gap: 14px;
     }
-    .brand img { height: 50px; width: auto; display: block; }
+
+    .brand img {
+      height: 50px;
+      width: auto;
+    }
+
     .nav-toggle {
       display: none;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 7px 12px;
       font-size: 19px;
       cursor: pointer;
       color: #1e293b;
     }
+
     .nav-links {
       display: flex;
       align-items: center;
@@ -60,173 +111,896 @@
       font-size: 14.5px;
       font-weight: 600;
     }
-    .nav-links a { color: #475569; padding: 5px 2px; }
-    .nav-links a:hover, .nav-links a.active { color: #0077b3; }
-    .cart-link { background: #f1f5f9; color: #1e293b !important; padding: 7px 12px !important; border-radius: 6px; border: 1px solid #e2e8f0; }
-    .nav-pill { background: #0077b3; color: #ffffff !important; padding: 8px 15px !important; border-radius: 6px; font-size: 14px; }
-    .nav-admin-pill { background: #141923; }
-    .nav-profile-link { color: #0077b3 !important; background: #eef6fb; padding: 7px 12px !important; border-radius: 6px; font-size: 13.5px; }
-    .nav-logout-btn { background: #ffffff; color: #475569; border: 1px solid #cbd5e1; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13.5px; }
-    .nav-logout-btn:hover { background: #f1f5f9; color: #0f172a; }
 
-    /* Calm Executive Hero Banner */
-    .hero {
-      background-color: #141923;
-      color: #ffffff;
-      padding: 58px 20px;
-      text-align: center;
-      border-bottom: 3px solid #0077b3;
+    .nav-links a {
+      color: #475569;
+      padding: 6px 2px;
+      transition: color 0.18s ease;
     }
-    .hero-inner { max-width: 800px; margin: 0 auto; }
-    .hero-logo { height: clamp(76px, 9.5vw, 108px); width: auto; margin-bottom: 16px; }
-    .hero h1 { font-size: clamp(24px, 2.8vw, 33px); font-weight: 700; margin-bottom: 10px; letter-spacing: -0.2px; }
-    .hero p { font-size: clamp(14.5px, 1.25vw, 16px); color: #cbd5e1; max-width: 640px; margin: 0 auto 26px; }
-    .hero-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--hei-blue-dark);
+    }
+
+    .cart-link {
+      background: #f1f5f9;
+      color: #0f172a !important;
+      padding: 8px 14px !important;
+      border-radius: 999px;
+      border: 1px solid #e2e8f0;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .cart-link:hover {
+      background: #e8f5fc;
+      border-color: #bae6fd;
+    }
+
+    .nav-pill {
+      background: var(--hei-blue);
+      color: #ffffff !important;
+      padding: 8px 16px !important;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      background: var(--hei-blue-dark);
+      transform: translateY(-1px);
+    }
+
+    .nav-admin-pill {
+      background: var(--hei-navy);
+    }
+
+    .nav-profile-link {
+      color: var(--hei-blue-dark) !important;
+      background: #e8f5fc;
+      padding: 8px 13px !important;
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+
+    .nav-logout-btn {
+      background: #ffffff;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      padding: 8px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    .nav-logout-btn:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* ==================== 2. FULL-BLEED SOLAR HERO ==================== */
+    .hero {
+      position: relative;
+      background:
+        linear-gradient(100deg, rgba(8, 15, 30, 0.94) 0%, rgba(11, 22, 42, 0.80) 48%, rgba(11, 22, 42, 0.42) 100%),
+        url("assets/hero-solar.jpg") center center / cover no-repeat;
+      color: #ffffff;
+      padding: 76px 24px 60px;
+      border-bottom: 4px solid var(--hei-blue);
+    }
+
+    .hero-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    .hero-content {
+      max-width: 680px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 149, 218, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #7dd3fc;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+    }
+
+    .hero-logo {
+      height: clamp(62px, 7.5vw, 84px);
+      width: auto;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 4.1vw, 48px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.6px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: #38bdf8;
+    }
+
+    .hero p {
+      font-size: clamp(15px, 1.35vw, 17px);
+      color: #dbe6f5;
+      max-width: 600px;
+      margin-bottom: 28px;
+      line-height: 1.65;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 11px 22px;
-      border-radius: 6px;
-      font-weight: 600;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 700;
       font-size: 14.5px;
       cursor: pointer;
       border: none;
-      min-height: 44px;
+      min-height: 46px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
     }
-    .btn-primary { background: #0077b3; color: #ffffff; }
-    .btn-primary:hover { background: #006194; }
-    .btn-outline { background: transparent; color: #ffffff; border: 1.5px solid rgba(255, 255, 255, 0.7); }
-    .btn-outline:hover { background: rgba(255, 255, 255, 0.08); }
-    .btn-light { background: #f1f5f9; color: #1e293b; border: 1px solid #e2e8f0; }
-    .btn-light:hover { background: #e2e8f0; }
 
-    /* Page Container & Section Headings */
-    .container { max-width: 1240px; margin: 0 auto; padding: 42px 20px; }
-    .section-title { text-align: center; margin-bottom: 26px; }
-    .section-title h2 { font-size: clamp(21px, 2.3vw, 26px); color: #1a1f2b; margin-bottom: 5px; }
-    .section-title p { color: #6b7280; font-size: 14.5px; }
+    .btn:active {
+      transform: translateY(0);
+    }
 
-    /* Clean Grids */
+    .btn-primary {
+      background: linear-gradient(135deg, #0095da 0%, #0074ab 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(0, 149, 218, 0.30);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0082bf 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 149, 218, 0.42);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-light {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+    }
+
+    .btn-light:hover {
+      background: #e2e8f0;
+    }
+
+    /* Trust Stats Strip inside Hero */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .hero-stat {
+      background: rgba(11, 19, 36, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-bottom: 2px;
+    }
+
+    .hero-stat span {
+      font-size: 13px;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    /* ==================== 3. SHARED SECTIONS & HEADINGS ==================== */
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .section-title-center {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--hei-blue-dark);
+      background: #e0f2fe;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .section-header h2,
+    .section-title-center h2 {
+      font-size: clamp(24px, 2.7vw, 32px);
+      font-weight: 800;
+      color: var(--hei-navy);
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+    }
+
+    .section-header p,
+    .section-title-center p {
+      color: var(--hei-muted);
+      font-size: 15px;
+      max-width: 620px;
+    }
+
+    .section-title-center p {
+      margin: 0 auto;
+    }
+
+    .view-all-link {
+      color: var(--hei-blue-dark);
+      font-weight: 700;
+      font-size: 14.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: #e8f5fc;
+      transition: background 0.16s ease;
+    }
+
+    .view-all-link:hover {
+      background: #d0ecfa;
+    }
+
+    /* Grids */
     .grid-4 {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 18px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 20px;
     }
-    .card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
-      padding: 20px;
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
     }
 
-    /* Simple Category Cards (Calm Neutral Surface) */
+    /* ==================== 4. VISUAL CATEGORY CARDS ==================== */
+    .card {
+      background: var(--hei-surface);
+      border: 1px solid var(--hei-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
     .category-card {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid #e2e8f0;
-      transition: border-color 0.16s, box-shadow 0.16s;
+      overflow: hidden;
+      height: 100%;
     }
-    .category-card:hover { border-color: #0077b3; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05); }
-    .category-card h3 { font-size: 16.5px; color: #0f172a; margin-bottom: 6px; }
-    .category-card p { font-size: 13.5px; color: #64748b; margin-bottom: 12px; }
-    .category-card span { color: #0077b3; font-weight: 600; font-size: 13.5px; }
 
-    /* Product Cards (Click opens dedicated product.html page) */
+    .category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: #7dd3fc;
+    }
+
+    .cat-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #eef4fa;
+      overflow: hidden;
+      border-bottom: 1px solid #eef2f7;
+    }
+
+    .cat-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .category-card:hover .cat-media img {
+      transform: scale(1.06);
+    }
+
+    .cat-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .cat-body h3 {
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--hei-navy);
+      margin-bottom: 6px;
+    }
+
+    .cat-body p {
+      font-size: 13.5px;
+      color: var(--hei-muted);
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+
+    .cat-cta {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--hei-blue-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* ==================== 5. FEATURED PRODUCT CARDS ==================== */
     .product-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 16px;
-    }
-    .product-card:hover { border-color: #0095da; }
-    .thumb-wrap {
-      position: relative;
-      display: block;
-      border-radius: 8px;
       overflow: hidden;
-      background: #f1f5f9;
-      aspect-ratio: 4 / 3;
-      margin-bottom: 12px;
+      padding: 0;
     }
-    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #bae6fd;
+    }
+
+    .thumb-wrap {
+      display: block;
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #f1f5f9;
+      overflow: hidden;
+      border-bottom: 1px solid #eef2f7;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover .thumb-wrap img {
+      transform: scale(1.05);
+    }
+
     .product-placeholder {
       width: 100%;
       height: 100%;
-      background: #e8f5fc;
-      color: #0077b3;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f1f5f9 100%);
+      color: #0369a1;
       font-weight: 700;
+      font-size: 14px;
+      padding: 16px;
       text-align: center;
-      padding: 10px;
     }
-    .photo-count {
+
+    .badge-overlay {
       position: absolute;
-      bottom: 7px;
-      right: 7px;
-      background: rgba(20, 25, 35, 0.78);
+      top: 10px;
+      left: 10px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .sys-pill {
+      background: rgba(11, 19, 36, 0.84);
       color: #ffffff;
       font-size: 11px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 4px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      backdrop-filter: blur(6px);
     }
-    .product-title { display: block; font-size: 16.5px; font-weight: 700; color: #1a1f2b; margin: 4px 0; }
-    .product-title:hover { color: #0095da; }
-    .price-tag { font-size: 19px; font-weight: 700; color: #0095da; margin: 6px 0; }
-    .small-muted { font-size: 13px; color: #6b7280; }
-    .card-btns { display: flex; gap: 8px; margin-top: 12px; }
-    .card-btns .btn { padding: 8px 10px; font-size: 13px; min-height: 38px; flex: 1; }
 
-    /* Solar Systems Comparison Section (Calm Muted Palette — No Flashy Colors) */
-    .compare-section { background: #ffffff; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 48px 20px; }
-    .system-card { border: 1px solid #e2e8f0; background: #f8fafc; }
-    .cost-badge { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 700; margin-bottom: 10px; background: #eef6fb; color: #0077b3; border: 1px solid #d4eaf7; }
-    .badge-low, .badge-mid, .badge-high { background: #eef6fb; color: #0077b3; }
-    .system-card h3 { font-size: 19px; margin-bottom: 10px; color: #0f172a; }
-    .system-card ul { padding-left: 18px; color: #475569; font-size: 14px; margin-bottom: 16px; }
-    .system-card li { margin-bottom: 6px; }
+    .photo-count {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(11, 19, 36, 0.78);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .prod-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .prod-cat {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--hei-blue-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 5px;
+    }
+
+    .product-title {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--hei-navy);
+      line-height: 1.38;
+      margin-bottom: 6px;
+    }
+
+    .product-title:hover {
+      color: var(--hei-blue-dark);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .price-tag {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--hei-navy);
+    }
+
+    .stock-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .stock-pill.out {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .card-btns {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 8px;
+    }
+
+    .card-btns .btn {
+      padding: 9px 10px;
+      font-size: 13px;
+      min-height: 40px;
+      border-radius: 8px;
+    }
+
+    .small-muted {
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    /* ==================== 6. TURNKEY INSTALLATION FEATURE ==================== */
+    .install-band {
+      background: #ffffff;
+      border-top: 1px solid var(--hei-border);
+      border-bottom: 1px solid var(--hei-border);
+    }
+
+    .install-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .install-photo-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .install-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: 16 / 10;
+    }
+
+    .install-floating-tag {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(11, 19, 36, 0.88);
+      color: #ffffff;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .install-floating-tag span {
+      color: #38bdf8;
+    }
+
+    .install-points {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin: 22px 0 28px;
+    }
+
+    .install-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14.5px;
+      color: #334155;
+    }
+
+    .check-badge {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #e0f2fe;
+      color: var(--hei-blue-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    /* ==================== 7. SOLAR SYSTEMS COMPARISON ==================== */
+    .compare-section {
+      background: linear-gradient(180deg, #eef4fa 0%, #f5f8fc 100%);
+      padding: 64px 24px;
+      border-bottom: 1px solid var(--hei-border);
+    }
+
+    .system-card {
+      padding: 28px 24px;
+      border-top: 5px solid var(--hei-emerald);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .system-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .system-card.mid {
+      border-top-color: var(--hei-blue);
+      box-shadow: var(--shadow-md);
+    }
+
+    .system-card.high {
+      border-top-color: var(--hei-amber);
+    }
+
+    .cost-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      width: fit-content;
+    }
+
+    .badge-low {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-mid {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .badge-high {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .system-card h3 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--hei-navy);
+      margin-bottom: 14px;
+    }
+
+    .system-card ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      color: #475569;
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .system-card li {
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .system-card li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--hei-blue-dark);
+      font-weight: 800;
+    }
+
+    /* ==================== 8. VISUAL SOLAR GALLERY STRIP ==================== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .gallery-tile {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .gallery-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-tile:hover img {
+      transform: scale(1.07);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 16px 14px;
+      background: linear-gradient(180deg, rgba(11, 19, 36, 0) 0%, rgba(11, 19, 36, 0.88) 100%);
+      color: #ffffff;
+    }
+
+    .gallery-caption strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .gallery-caption span {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    /* ==================== 9. REVIEWS & EMPTY STATE ==================== */
+    .review-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .review-stars {
+      color: #f59e0b;
+      font-size: 17px;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .review-text {
+      color: #334155;
+      font-size: 14.5px;
+      margin-bottom: 16px;
+      line-height: 1.65;
+    }
 
     .empty-box {
       grid-column: 1 / -1;
       text-align: center;
       background: #ffffff;
       border: 1px dashed #cbd5e1;
-      padding: 28px;
-      border-radius: 10px;
+      padding: 32px;
+      border-radius: 12px;
       color: #4b5563;
     }
-    .review-stars { color: #f59e0b; font-size: 16px; margin-bottom: 6px; }
 
-    /* Simple Footer (No Owner Names, No Phone Numbers, No Social Links) */
-    .footer { background: #141923; color: #d1d5db; padding: 38px 20px 18px; margin-top: 24px; }
+    /* ==================== 10. CTA BANNER ==================== */
+    .cta-box {
+      background: linear-gradient(125deg, #0b1324 0%, #102a4c 60%, #0074ab 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 42px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .cta-box h2 {
+      font-size: clamp(22px, 2.5vw, 29px);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .cta-box p {
+      color: #cbd5e1;
+      font-size: 15px;
+      max-width: 560px;
+    }
+
+    /* ==================== 11. FOOTER ==================== */
+    .footer {
+      background: var(--hei-navy);
+      color: #cbd5e1;
+      padding: 48px 24px 20px;
+      margin-top: 24px;
+    }
+
     .footer-grid {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 24px;
-      padding-bottom: 22px;
-      border-bottom: 1px solid #2d3748;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid #1e293b;
     }
-    .footer h4 { color: #ffffff; margin-bottom: 10px; font-size: 15px; }
-    .footer p, .footer li { font-size: 13.5px; margin-bottom: 6px; list-style: none; }
-    .footer a:hover { color: #0095da; }
-    .footer-bottom { text-align: center; padding-top: 14px; font-size: 13px; color: #9ca3af; }
 
-    /* Responsive Breakpoints (Mobile, Tablet, Desktop & TV) */
+    .footer h4 {
+      color: #ffffff;
+      margin-bottom: 12px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .footer p,
+    .footer li {
+      font-size: 13.5px;
+      margin-bottom: 7px;
+      list-style: none;
+    }
+
+    .footer a:hover {
+      color: #38bdf8;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 16px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+    @media (max-width: 1080px) {
+      .grid-4,
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .install-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 768px) {
-      .navbar { padding: 10px 16px; }
-      .brand img { height: 46px; }
-      .nav-toggle { display: inline-block; }
+      .navbar {
+        padding: 10px 16px;
+      }
+
+      .brand img {
+        height: 44px;
+      }
+
+      .nav-toggle {
+        display: inline-block;
+      }
+
       .nav-links {
         display: none;
         width: 100%;
@@ -236,16 +1010,42 @@
         border-top: 1px solid #e5e7eb;
         gap: 10px;
       }
-      .nav-links.open { display: flex; }
-      .hero { padding: 40px 16px; }
-      .container { padding: 30px 16px; }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero {
+        padding: 46px 16px 38px;
+        background-position: 65% center;
+      }
+
+      .container,
+      .compare-section {
+        padding: 42px 16px;
+      }
+
+      .grid-4,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-box {
+        padding: 28px 22px;
+      }
     }
+
     @media (min-width: 1800px) {
-      .nav-inner, .container, .footer-grid { max-width: 1500px; }
-      body { font-size: 17px; }
+      .nav-inner,
+      .hero-inner,
+      .container,
+      .footer-grid {
+        max-width: 1480px;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <!-- ===================== 1. NAVIGATION BAR ===================== -->
@@ -266,103 +1066,246 @@
     </div>
   </header>
 
-  <!-- ===================== 2. HERO BANNER ===================== -->
+  <!-- ===================== 2. FULL-BLEED SOLAR HERO ===================== -->
   <section class="hero">
     <div class="hero-inner">
-      <img src="assets/hei-logo-dark.png" alt="HEI - Horizone Engineering Innovation Logo" class="hero-logo" />
-      <h1>Solar Installation, Inverters, Batteries &amp; Cables</h1>
-      <p>
-        Shop genuine Solar Panels, Solar Inverters, Batteries, and Pure Copper DC/AC Solar Cables —
-        with turnkey On-Grid, Hybrid, and Off-Grid installation, Cash on Delivery, Card Checkout, and Live Chat support.
-      </p>
-      <div class="hero-buttons">
-        <a href="products.html" class="btn btn-primary">Shop Products</a>
-        <a href="services.html" class="btn btn-outline">Services &amp; Live Chat</a>
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Tier-1 Solar Engineering &bull; Rawalpindi &amp; Islamabad
+        </div>
+        <img src="assets/hei-logo-dark.png" alt="HEI - Horizone Engineering Innovation Logo" class="hero-logo" />
+        <h1>Solar Installations, <span>Inverters, Batteries</span> &amp; Cables</h1>
+        <p>
+          Upgrade to clean, uninterrupted solar energy with Tier-1 Solar Panels, On-Grid &amp; Hybrid Inverters,
+          Lithium &amp; Tubular Batteries, and Pure Copper DC/AC Solar Cables — backed by certified engineering teams.
+        </p>
+        <div class="hero-buttons">
+          <a href="products.html" class="btn btn-primary">Explore Solar Catalog &rarr;</a>
+          <a href="services.html" class="btn btn-outline">Free Solar Consultation</a>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>Tier-1</strong>
+          <span>N-Type &amp; Mono PERC Panels</span>
+        </div>
+        <div class="hero-stat">
+          <strong>25 Years</strong>
+          <span>Linear Performance Warranty</span>
+        </div>
+        <div class="hero-stat">
+          <strong>On-Grid / Hybrid</strong>
+          <span>Net Metering &amp; Backup Ready</span>
+        </div>
+        <div class="hero-stat">
+          <strong>COD &amp; Card</strong>
+          <span>Secure Checkout &amp; Live Chat</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== 3. PRODUCT CATEGORIES ===================== -->
+  <!-- ===================== 3. VISUAL PRODUCT CATEGORIES ===================== -->
   <section class="container">
-    <div class="section-title">
-      <h2>Product Categories</h2>
-      <p>Choose a category to explore products</p>
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Solar Equipment Store</span>
+        <h2>Shop by Solar Category</h2>
+        <p>Genuine hardware engineered for maximum yield, durability, and safe DC/AC power distribution.</p>
+      </div>
+      <a href="products.html" class="view-all-link">View Full Catalog &rarr;</a>
     </div>
     <div class="grid-4" id="home-categories">
-      <div class="empty-box">Loading categories...</div>
+      <div class="empty-box">Loading solar categories...</div>
     </div>
   </section>
 
-  <!-- ===================== 4. SOLAR SYSTEMS COMPARISON ===================== -->
+  <!-- ===================== 4. FEATURED SOLAR PRODUCTS ===================== -->
+  <section class="container" style="padding-top: 10px;">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Featured Hardware</span>
+        <h2>Latest Solar Products</h2>
+        <p>Click any item to inspect technical specifications, multi-angle gallery photos, and customer reviews.</p>
+      </div>
+      <a href="products.html" class="view-all-link">Browse All Products &rarr;</a>
+    </div>
+    <div class="grid-4" id="home-products">
+      <div class="empty-box">Loading solar products...</div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. TURNKEY SOLAR INSTALLATION SHOWCASE ===================== -->
+  <section class="install-band">
+    <div class="container">
+      <div class="install-grid">
+        <div class="install-photo-wrap">
+          <img src="assets/solar-installation.jpg" alt="HEI Solar Engineers Installing Monocrystalline Solar Panels" />
+          <div class="install-floating-tag">
+            <span>Certified Engineering Team</span> &bull; Residential &amp; Commercial Installations
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow">Turnkey Engineering</span>
+          <h2 style="font-size: clamp(24px, 2.7vw, 33px); font-weight: 800; color: #0b1324; line-height: 1.2; margin-bottom: 12px;">
+            Complete Solar System Design &amp; Rooftop Installation
+          </h2>
+          <p style="color: #475569; font-size: 15px;">
+            From site inspection and load sizing to elevated aluminum mounting structures, pure copper DC/AC cabling,
+            earthing, and Net Metering commissioning — our team delivers reliable solar power end-to-end.
+          </p>
+
+          <ul class="install-points">
+            <li>
+              <span class="check-badge">✓</span>
+              <span><strong>Custom System Sizing:</strong> Accurate kW load calculations for 3kW, 5kW, 10kW, and commercial plants.</span>
+            </li>
+            <li>
+              <span class="check-badge">✓</span>
+              <span><strong>Protected Wiring &amp; Safety:</strong> TUV-certified 6mm&sup2; pure copper DC cables, MC4 connectors, and SPD breakers.</span>
+            </li>
+            <li>
+              <span class="check-badge">✓</span>
+              <span><strong>Local Engineering Support:</strong> Direct warranty and technical assistance from our Rawalpindi &amp; Islamabad offices.</span>
+            </li>
+          </ul>
+
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="services.html" class="btn btn-primary">Chat with a Solar Engineer</a>
+            <a href="support.html" class="btn btn-light">Track Installation</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 6. SOLAR SYSTEMS COMPARISON ===================== -->
   <section class="compare-section">
     <div class="container" style="padding: 0;">
-      <div class="section-title">
-        <h2>Solar Systems Comparison</h2>
-        <p>On-Grid, Hybrid, and Off-Grid options at a glance</p>
+      <div class="section-title-center">
+        <span class="eyebrow">Choose Your System</span>
+        <h2>Solar Installation Systems Comparison</h2>
+        <p>Compare On-Grid, Hybrid, and Off-Grid architectures to pick the ideal match for your site and budget.</p>
       </div>
 
       <div class="grid-3">
         <div class="card system-card">
-          <span class="cost-badge badge-low">Lowest Cost</span>
-          <h3>On-Grid System</h3>
-          <ul>
-            <li><strong>Battery:</strong> No battery required.</li>
-            <li><strong>Grid &amp; Net Metering:</strong> Works with the utility grid (WAPDA) &amp; Net Metering.</li>
-            <li><strong>Best For:</strong> Lowering monthly electricity bills at the lowest upfront cost.</li>
-          </ul>
-          <a href="services.html?ask=ongrid" class="btn btn-primary" style="font-size: 13px; padding: 8px 14px; min-height: 38px;">Ask About On-Grid</a>
+          <div>
+            <span class="cost-badge badge-low">Lowest Cost</span>
+            <h3>On-Grid System</h3>
+            <ul>
+              <li><strong>Battery:</strong> No battery required.</li>
+              <li><strong>Grid &amp; Net Metering:</strong> Works with the utility grid (WAPDA) &amp; Net Metering.</li>
+              <li><strong>Best For:</strong> Lowering monthly electricity bills at the lowest upfront cost.</li>
+            </ul>
+          </div>
+          <a href="services.html?ask=ongrid" class="btn btn-light" style="width: 100%;">Ask About On-Grid &rarr;</a>
         </div>
 
         <div class="card system-card mid">
-          <span class="cost-badge badge-mid">Medium Cost</span>
-          <h3>Hybrid System</h3>
-          <ul>
-            <li><strong>Battery:</strong> Includes battery storage for reliable backup power.</li>
-            <li><strong>Grid &amp; Backup:</strong> Runs seamlessly with both the utility grid (WAPDA) and batteries.</li>
-            <li><strong>Best For:</strong> Homes &amp; offices needing uninterrupted backup during load shedding.</li>
-          </ul>
-          <a href="services.html?ask=hybrid" class="btn btn-primary" style="font-size: 13px; padding: 8px 14px; min-height: 38px;">Ask About Hybrid</a>
+          <div>
+            <span class="cost-badge badge-mid">Most Popular &bull; Medium Cost</span>
+            <h3>Hybrid System</h3>
+            <ul>
+              <li><strong>Battery:</strong> Includes lithium or tubular battery storage for seamless backup power.</li>
+              <li><strong>Grid &amp; Backup:</strong> Runs intelligently with both the utility grid (WAPDA) and batteries.</li>
+              <li><strong>Best For:</strong> Homes &amp; offices needing bill savings plus zero-interruption load shedding backup.</li>
+            </ul>
+          </div>
+          <a href="services.html?ask=hybrid" class="btn btn-primary" style="width: 100%;">Ask About Hybrid &rarr;</a>
         </div>
 
         <div class="card system-card high">
-          <span class="cost-badge badge-high">Higher Cost</span>
-          <h3>Off-Grid System</h3>
-          <ul>
-            <li><strong>Battery:</strong> Dedicated battery bank is required.</li>
-            <li><strong>Grid Connection:</strong> Fully independent — no utility grid (WAPDA) needed.</li>
-            <li><strong>Net Metering:</strong> Net metering is not supported.</li>
-          </ul>
-          <a href="services.html?ask=offgrid" class="btn btn-primary" style="font-size: 13px; padding: 8px 14px; min-height: 38px;">Ask About Off-Grid</a>
+          <div>
+            <span class="cost-badge badge-high">Complete Independence</span>
+            <h3>Off-Grid System</h3>
+            <ul>
+              <li><strong>Battery:</strong> Dedicated deep-cycle battery bank is required for 24/7 power.</li>
+              <li><strong>Grid Connection:</strong> Fully independent — no utility grid (WAPDA) connection needed.</li>
+              <li><strong>Net Metering:</strong> Net metering is not supported.</li>
+            </ul>
+          </div>
+          <a href="services.html?ask=offgrid" class="btn btn-light" style="width: 100%;">Ask About Off-Grid &rarr;</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== 5. LATEST PRODUCTS ===================== -->
+  <!-- ===================== 7. SOLAR GALLERY SHOWCASE ===================== -->
   <section class="container">
-    <div class="section-title">
-      <h2>Latest Products</h2>
-      <p>Click any product to view photos, specs, and reviews</p>
+    <div class="section-title-center">
+      <span class="eyebrow">Our Work &amp; Hardware</span>
+      <h2>Solar Solutions in Action</h2>
+      <p>Clean rooftop installations paired with smart inverters, high-cycle storage, and certified cabling.</p>
     </div>
-    <div class="grid-4" id="home-products">
-      <div class="empty-box">Loading products...</div>
+
+    <div class="gallery-grid">
+      <div class="gallery-tile">
+        <img src="assets/hero-solar.jpg" alt="Modern Rooftop Monocrystalline Solar Panel Array" />
+        <div class="gallery-caption">
+          <strong>Rooftop Solar Arrays</strong>
+          <span>High-efficiency N-Type &amp; Mono PERC</span>
+        </div>
+      </div>
+      <div class="gallery-tile">
+        <img src="assets/solar-installation.jpg" alt="HEI Certified Solar Installation Technicians" />
+        <div class="gallery-caption">
+          <strong>Professional Installation</strong>
+          <span>Engineered mounting &amp; commissioning</span>
+        </div>
+      </div>
+      <div class="gallery-tile">
+        <img src="assets/prod-hybrid-inverter.jpg" alt="Smart Hybrid Solar Inverter" />
+        <div class="gallery-caption">
+          <strong>Smart Solar Inverters</strong>
+          <span>IP65 Hybrid &amp; Three-Phase On-Grid</span>
+        </div>
+      </div>
+      <div class="gallery-tile">
+        <img src="assets/prod-lithium-battery.jpg" alt="LiFePO4 Wall-Mounted Solar Lithium Battery" />
+        <div class="gallery-caption">
+          <strong>Energy Storage Banks</strong>
+          <span>LiFePO4 Lithium &amp; Deep-Cycle Tubular</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ===================== 6. CUSTOMER REVIEWS ===================== -->
+  <!-- ===================== 8. CUSTOMER REVIEWS ===================== -->
   <section class="container" style="padding-top: 0;" id="reviews-section">
-    <div class="section-title">
+    <div class="section-title-center">
+      <span class="eyebrow">Verified Buyers</span>
       <h2>Customer Reviews</h2>
-      <p>Feedback from HEI buyers</p>
+      <p>Real feedback from homeowners and commercial clients powered by HEI Solar.</p>
     </div>
     <div class="grid-3" id="home-reviews"></div>
   </section>
 
-  <!-- ===================== 7. FOOTER ===================== -->
+  <!-- ===================== 9. READY FOR SOLAR CTA ===================== -->
+  <section class="container" style="padding-top: 8px; padding-bottom: 44px;">
+    <div class="cta-box">
+      <div>
+        <h2>Need Help Choosing the Right Solar Setup?</h2>
+        <p>
+          Try our instant HEI Solar Assistant or sign in for live one-on-one chat with our solar engineering team
+          for custom kW estimates and installation scheduling.
+        </p>
+      </div>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <a href="services.html" class="btn btn-primary">Open Solar Assistant &amp; Chat</a>
+        <a href="products.html" class="btn btn-outline">Browse Equipment</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 10. FOOTER ===================== -->
   <footer class="footer">
     <div class="footer-grid">
       <div>
-        <img src="assets/hei-logo-dark.png" alt="HEI Logo" style="height: 62px; width: auto; margin-bottom: 10px;" />
+        <img src="assets/hei-logo-dark.png" alt="HEI Logo" style="height: 62px; width: auto; margin-bottom: 12px;" />
         <p>Solar Panels, Solar Inverters, Batteries, Solar Cables &amp; Turnkey Installation Services.</p>
       </div>
 
@@ -381,7 +1324,8 @@
         <h4>Support</h4>
         <p><a href="services.html">Live Chat with HEI Team</a></p>
         <p><a href="support.html">Submit a Support Ticket</a></p>
-        <p><strong>Email:</strong> <a href="mailto:horizonengineeringinovation@gmail.com">horizonengineeringinovation@gmail.com</a></p>
+        <p><strong>Email:</strong> <a
+            href="mailto:horizonengineeringinovation@gmail.com">horizonengineeringinovation@gmail.com</a></p>
       </div>
 
       <div>
@@ -399,25 +1343,48 @@
   <!-- ===================== JAVASCRIPT LOGIC ===================== -->
   <script src="config.js"></script>
   <script>
+    // Map each solar category to a matching studio photo in assets/
+    function getCategoryImage(name) {
+      const n = String(name || "").toLowerCase();
+      if (n.includes("panel") || n.includes("plate")) return "assets/prod-solar-panel.jpg";
+      if (n.includes("inverter")) return "assets/prod-hybrid-inverter.jpg";
+      if (n.includes("batter")) return "assets/prod-lithium-battery.jpg";
+      if (n.includes("cable") || n.includes("wire") || n.includes("accessor")) return "assets/prod-solar-cables.jpg";
+      return "assets/hero-solar.jpg";
+    }
+
+    function formatSolarType(type) {
+      const t = String(type || "").toLowerCase();
+      if (t === "ongrid") return "On-Grid";
+      if (t === "hybrid") return "Hybrid";
+      if (t === "offgrid") return "Off-Grid";
+      return "Solar Gear";
+    }
+
     async function loadHomePageData() {
-      // 1. Load Categories
+      // 1. Load Categories with Visual Solar Photos
       try {
         const res = await fetch(API_BASE_URL + "/api/categories");
         const categories = await res.json();
         const catEl = document.getElementById("home-categories");
         catEl.innerHTML = categories.length
           ? categories
-              .map(
-                (c) => `
+            .map(
+              (c) => `
                 <a href="products.html?category_id=${c.id}" class="card category-card">
-                  <div>
-                    <h3>${escapeHTML(c.name)}</h3>
-                    <p>${escapeHTML(c.description || "Browse products in this category.")}</p>
+                  <div class="cat-media">
+                    <img src="${getCategoryImage(c.name)}" alt="${escapeHTML(c.name)}" loading="lazy" />
                   </div>
-                  <span>Browse &rarr;</span>
+                  <div class="cat-body">
+                    <div>
+                      <h3>${escapeHTML(c.name)}</h3>
+                      <p>${escapeHTML(c.description || "Explore genuine solar hardware in this category.")}</p>
+                    </div>
+                    <span class="cat-cta">Explore Category &rarr;</span>
+                  </div>
                 </a>`
-              )
-              .join("")
+            )
+            .join("")
           : `<div class="empty-box">No categories available yet.</div>`;
       } catch {
         document.getElementById("home-categories").innerHTML =
@@ -432,7 +1399,7 @@
         if (!products.length) {
           prodEl.innerHTML = `
             <div class="empty-box">
-              No products added yet. Sign in as Admin to add products.
+              No products added yet. Sign in as Admin to add solar products.
             </div>`;
         } else {
           window._homeProducts = products;
@@ -442,24 +1409,32 @@
               const imgs = Array.isArray(p.images) && p.images.length ? p.images : p.image_url ? [p.image_url] : [];
               return `
                 <div class="card product-card">
-                  <div>
-                    <a href="product.html?id=${p.id}" class="thumb-wrap">
-                      ${
-                        imgs.length
-                          ? `<img src="${escapeHTML(imgs[0])}" alt="${escapeHTML(p.name)}" />`
-                          : `<div class="product-placeholder">${escapeHTML(p.category_name)}</div>`
-                      }
-                      ${imgs.length > 1 ? `<span class="photo-count">${imgs.length} Photos</span>` : ""}
-                    </a>
-                    <span class="small-muted">${escapeHTML(p.category_name)}</span>
-                    <a href="product.html?id=${p.id}" class="product-title">${escapeHTML(p.name)}</a>
-                  </div>
-                  <div>
-                    <div class="price-tag">${formatPKR(p.price)}</div>
-                    <p class="small-muted">Stock: ${p.stock > 0 ? p.stock + " available" : "Out of Stock"}</p>
-                    <div class="card-btns">
-                      <a href="product.html?id=${p.id}" class="btn btn-light">Details</a>
-                      <button type="button" class="btn btn-primary" onclick="quickAdd(${p.id})" ${p.stock <= 0 ? "disabled" : ""}>Add to Cart</button>
+                  <a href="product.html?id=${p.id}" class="thumb-wrap">
+                    ${imgs.length
+                  ? `<img src="${escapeHTML(imgs[0])}" alt="${escapeHTML(p.name)}" loading="lazy" />`
+                  : `<div class="product-placeholder">${escapeHTML(p.category_name)}</div>`
+                }
+                    <div class="badge-overlay">
+                      <span class="sys-pill">${escapeHTML(formatSolarType(p.solar_type))}</span>
+                    </div>
+                    ${imgs.length > 1 ? `<span class="photo-count">${imgs.length} Photos</span>` : ""}
+                  </a>
+                  <div class="prod-body">
+                    <div>
+                      <span class="prod-cat">${escapeHTML(p.category_name)}</span>
+                      <a href="product.html?id=${p.id}" class="product-title">${escapeHTML(p.name)}</a>
+                    </div>
+                    <div>
+                      <div class="price-row">
+                        <div class="price-tag">${formatPKR(p.price)}</div>
+                        <span class="stock-pill ${p.stock > 0 ? "" : "out"}">
+                          ${p.stock > 0 ? "In Stock (" + p.stock + ")" : "Out of Stock"}
+                        </span>
+                      </div>
+                      <div class="card-btns">
+                        <a href="product.html?id=${p.id}" class="btn btn-light">Details</a>
+                        <button type="button" class="btn btn-primary" onclick="quickAdd(${p.id})" ${p.stock <= 0 ? "disabled" : ""}>Add to Cart</button>
+                      </div>
                     </div>
                   </div>
                 </div>`;
@@ -483,11 +1458,15 @@
             .slice(0, 3)
             .map(
               (r) => `
-              <div class="card">
-                <div class="review-stars">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</div>
-                <p style="margin-bottom: 10px;">"${escapeHTML(r.comment)}"</p>
-                <strong>${escapeHTML(r.customer_name)}</strong>
-                <div class="small-muted">${escapeHTML(r.product_name || "HEI Customer")}</div>
+              <div class="card review-card">
+                <div>
+                  <div class="review-stars">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</div>
+                  <p class="review-text">"${escapeHTML(r.comment)}"</p>
+                </div>
+                <div>
+                  <strong>${escapeHTML(r.customer_name)}</strong>
+                  <div class="small-muted">${escapeHTML(r.product_name || "Verified HEI Solar Customer")}</div>
+                </div>
               </div>`
             )
             .join("");
@@ -505,4 +1484,5 @@
     document.addEventListener("DOMContentLoaded", loadHomePageData);
   </script>
 </body>
+
 </html>
